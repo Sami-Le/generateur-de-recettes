@@ -19,6 +19,7 @@ Projet réalisé dans le cadre du cours de programmation Web (Master Numérique,
 | `index8.html` | Version 9 : même voix sur tous les appareils (fichiers audio générés avec Piper) |
 | `index9.html` | Version 10 : scan du code-barres avec la caméra |
 | `index10.html` | Version 11 : carte des envies pour choisir une recette |
+| `index11.html` | Version 12 : un seul onglet Recettes avec filtres, images et vidéos |
 | `audio/` | Voix des recettes en MP3, générée par `scripts/generer_audio.py` (automatiquement par GitHub Actions, `.github/workflows/voix.yml`) |
 | `aliments.json` | Table Ciqual 2025 convertie (aliments génériques, valeurs pour 100 g) |
 | `recettes.json` | Données de la V4 : tableau d'ingrédients et recettes |
@@ -56,6 +57,7 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | V10 | Scan de code-barres avec la caméra (livrée) |
 | V11 | Carte des envies (carte conceptuelle + envies) pour choisir une recette (livrée) |
 | Ciqual | Valeurs nutritionnelles des ingrédients de `recettes.json` vérifiées et alignées sur la table Ciqual 2025 (livré) |
+| V12 | Un seul onglet Recettes : filtres riche en protéines, faible en sucres, végétarien, rapide ; images et vidéos YouTube (workflow GitHub) ; TheMealDB en complément (livrée) |
 | Suite | Plus de recettes françaises, FatSecret via un serveur relais |
 | Piste | Veille automatique de recettes populaires (tâche planifiée qui met à jour un fichier JSON après relecture humaine) |
 

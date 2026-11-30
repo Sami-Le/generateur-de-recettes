@@ -2,7 +2,7 @@
 à partir de la table Ciqual convertie (aliments.json).
 
 Chaque ingrédient de recettes.json qui a un champ « ciqual » (code de l'aliment dans la table)
-reçoit les valeurs pour 100 g de cet aliment : kcal, p (protéines), c (glucides), f (lipides).
+reçoit les valeurs pour 100 g de cet aliment : kcal, p (protéines), c (glucides), f (lipides), s (sucres).
 Les ingrédients absents de Ciqual (champ « source ») gardent leurs valeurs.
 
 Usage (depuis la racine du dépôt) :
@@ -27,8 +27,8 @@ for cle, ing in recettes["ingredients"].items():
     if not a:
         print(f"{cle:18} code {code} introuvable dans aliments.json")
         continue
-    nouveau = {"kcal": a[3], "p": a[4], "c": a[5], "f": a[6]}
-    ecarts = {k: (ing[k], v) for k, v in nouveau.items() if v is not None and ing[k] != v}
+    nouveau = {"kcal": a[3], "p": a[4], "c": a[5], "f": a[6], "s": a[7] if len(a) > 7 else None}
+    ecarts = {k: (ing.get(k), v) for k, v in nouveau.items() if v is not None and ing.get(k) != v}
     if ecarts:
         change += 1
         print(f"{cle:18} {a[1][:50]:50} " + " ; ".join(f"{k} {x} → {y}" for k, (x, y) in ecarts.items()))

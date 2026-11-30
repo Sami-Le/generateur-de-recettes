@@ -65,9 +65,18 @@ Pour une nouvelle version, créer un nouveau fichier `indexN.html` (sans modifie
 
 ### 5. Ajouter les vidéos YouTube aux recettes (facultatif)
 
-Le script `scripts/trouver_videos.py` cherche une vidéo pour chaque recette de `recettes.json` qui n'en a pas encore, et ajoute son identifiant, son titre, sa chaîne et sa miniature.
+Le script `scripts/trouver_videos.py` cherche une vidéo pour chaque recette de `recettes.json` qui n'en a pas encore, et ajoute son identifiant, son titre, sa chaîne et sa miniature (affichée comme image de la recette).
 
-1. Créer une clé « YouTube Data API v3 » dans la [Google Cloud Console](https://console.cloud.google.com/).
+**Méthode A : sur GitHub (recommandée).**
+
+1. Créer une clé « YouTube Data API v3 » dans la [Google Cloud Console](https://console.cloud.google.com/) : nouveau projet → « API et services » → « Bibliothèque » → activer **YouTube Data API v3** → « Identifiants » → « Créer des identifiants » → **Clé API**. Dans les restrictions de la clé, limiter l'API à « YouTube Data API v3 ».
+2. Sur GitHub, dans le dépôt : **Settings → Secrets and variables → Actions → New repository secret**, nom `YOUTUBE_API_KEY`, valeur : la clé. Elle n'apparaît jamais dans le code ni dans les journaux.
+3. Onglet **Actions → Trouver les vidéos des recettes → Run workflow**. Le champ « refaire » permet de changer la vidéo de certaines recettes (identifiants séparés par des virgules, ex. `bowl_poulet_riz`).
+4. Relire les vidéos trouvées sur le site (elles sont choisies automatiquement). Pour en changer une, relancer le workflow avec son identifiant dans « refaire ».
+
+**Méthode B : sur ton ordinateur.**
+
+1. Créer la clé comme ci-dessus.
 2. La passer en variable d'environnement (elle ne doit **jamais** être écrite dans le code ni poussée sur GitHub) :
 
    ```bash

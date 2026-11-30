@@ -1,0 +1,51 @@
+# Cherche une vidéo YouTube (et sa miniature) pour chaque recette de recettes.json qui n'en a pas.
+# À lancer à la main : onglet Actions → « Trouver les vidéos des recettes » → Run workflow.
+# La clé YouTube Data API est rangée dans les secrets du dépôt (Settings → Secrets and variables
+# → Actions) sous le nom YOUTUBE_API_KEY : elle n'apparaît jamais dans le code.
+name: Trouver les vidéos des recettes
+
+on:
+  workflow_dispatch:
+    inputs:
+      refaire:
+        description: "Recettes dont il faut changer la vidéo (identifiants séparés par des virgules, ex. bowl_poulet_riz). Vide = seulement celles sans vidéo."
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # pour enregistrer recettes.json dans le dépôt
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Chercher les vidéos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          REFAIRE: ${{ inputs.refaire }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::error::Secret YOUTUBE_API_KEY absent : ajoute-le dans Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          python scripts/trouver_videos.py
+
+      - name: Enregistrer recettes.json dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recettes.json
+          if git diff --cached --quiet; then
+            echo "Aucune vidéo ajoutée."
+          else
+            git commit -m "Vidéos et miniatures des recettes (YouTube)"
+            git push
+          fi

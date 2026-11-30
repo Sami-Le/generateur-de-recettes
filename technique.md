@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index10.html"]
+        H["index0.html à index11.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -57,6 +57,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index8.html` | V9 : V8 + même voix partout (fichiers audio Piper) |
 | `index9.html` | V10 : V9 + scan du code-barres par la caméra |
 | `index10.html` | V11 : V10 + carte des envies (onglet Cuisiner) |
+| `index11.html` | V12 : un seul onglet Recettes (filtres, images, vidéos), sans lien vers `index3.html` ; TheMealDB en section « Plus d'idées » |
 | `recettes.json` | Ingrédients (valeurs pour 100 g) et recettes de la V4 |
 | `aliments.json` | Table Ciqual 2025 convertie : environ 3 300 aliments génériques (valeurs pour 100 g) |
 | `grist-widget.html` | Vue personnalisée Grist chargée par URL (test du cours) |
@@ -64,6 +65,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `scripts/ciqual_vers_json.py` | Script local de conversion de la table Ciqual |
 | `scripts/generer_audio.py` | Script qui génère la voix des recettes avec Piper |
 | `scripts/verifier_recettes_ciqual.py` | Script local qui compare les ingrédients de `recettes.json` à la table Ciqual et les met à jour |
+| `.github/workflows/videos.yml` | Workflow GitHub qui lance `trouver_videos.py` avec la clé YouTube rangée dans les secrets du dépôt |
 | `.github/workflows/voix.yml` | Workflow GitHub Actions qui lance ce script sur les serveurs de GitHub |
 | `audio/` | Fichiers MP3 des recettes et `voix.json` (lien texte → fichier, crédit de la voix) |
 | `accueil.md`, `utilisateur.md`, `technique.md`, `installation.md` | Documentation |
@@ -105,6 +107,7 @@ flowchart TD
 | `clipPour(texte)` / `taire()` / `parle()` | V9 : fichier audio d'un texte, arrêt de la voix, voix en cours |
 | `demarrerScan()` / `arreterScan()` / `codeValide(c)` | V10 : caméra, lecture du code-barres, vérification du chiffre de contrôle |
 | `placerRecettes()` / `dessinerCarte()` / `proposer(x, y)` / `envie(cle)` | V11 : position des recettes sur la carte, dessin, recettes les plus proches, envies prédéfinies |
+| `correspond(r)` / `rendreRecettes()` / `carteRecette(r)` / `ajouterPortion(i)` | V12 : filtres et recherche, liste des recettes, carte d'une recette (image, badges, vidéo), ajout d'une portion au journal |
 | `demarrerEcoute()` / `commande(texte)` | V8 : reconnaissance vocale et commandes |
 | `renderHistory()` | Calcule et affiche le résumé, le graphique et le tableau des 7 jours |
 | `dayTotals(clé)` | Totaux d'un jour, **sans créer d'entrée vide** dans le journal |
@@ -310,6 +313,31 @@ flowchart TD
 - La caméra est coupée dès qu'un code est lu, avec le bouton **Arrêter la caméra**, en fermant le panneau, en changeant d'onglet ou quand la page passe en arrière-plan.
 - `getUserMedia` n'est autorisé que sur une page sécurisée : GitHub Pages (https) ou `localhost`. Aucune image n'est enregistrée ni envoyée : seul le numéro lu part vers Open Food Facts.
 
+### Onglet Recettes et filtres (V12)
+
+L'ancien onglet « Cuisiner », la page `index3.html` (Recettes protéinées) et l'onglet « Idées de repas » sont réunis dans un seul onglet **Recettes**.
+
+```mermaid
+flowchart TD
+    R["recettes.json<br/>(valeurs Ciqual, vidéos)"] --> N["parPortion(r)<br/>kcal, p, c, f, sucres,<br/>sucres pour 100 g"]
+    F["Filtres cochés<br/>+ recherche + type"] --> C{"correspond(r)"}
+    N --> C
+    C -->|"oui"| L["Liste : image, badges,<br/>vidéo, Cuisiner, + 1 portion"]
+    C -->|"oui"| K["Carte des envies : point normal"]
+    C -->|"non"| E["Carte : point estompé,<br/>jamais proposé"]
+```
+
+| Filtre | Règle (par portion, sauf sucres) |
+|---|---|
+| Riche en protéines | protéines ≥ 20 g |
+| Faible en sucres | sucres ≤ 5 g pour 100 g de plat (seuil réglementaire « faible teneur en sucres ») |
+| Végétarien | étiquette `vegetarien` de la recette |
+| Rapide | `temps_min` ≤ 15 |
+
+- Les sucres viennent de la table Ciqual (colonne « Sucres » ajoutée à `aliments.json` par `ciqual_vers_json.py`, puis aux ingrédients par `verifier_recettes_ciqual.py`) ; cottage cheese, skyr et whey : estimations.
+- **Vidéos et images** : champs `video` (identifiant YouTube), `video_titre`, `video_chaine` et `image` (miniature) de chaque recette, remplis par `scripts/trouver_videos.py`. Le lecteur (`youtube-nocookie.com`) n'est chargé qu'à l'ouverture de « Voir la vidéo ».
+- **TheMealDB** reste disponible dans une section repliable « Plus d'idées » (mêmes fonctions qu'avant).
+
 ### Carte des envies (V11)
 
 Chaque recette de `recettes.json` reçoit une position sur une carte carrée de 0 à 1, calculée à partir de sa nutrition par portion (`parPortion`) :
@@ -318,7 +346,7 @@ Chaque recette de `recettes.json` reçoit une position sur une carte carrée de 
 - **y (léger → copieux)** : calories par portion ramenées entre la recette la plus légère (0,08) et la plus copieuse (0,92) ;
 - **taille du point** : protéines par portion ; **couleur** : type de recette.
 
-Les points trop proches sont écartés. Toucher la carte (ou un point) donne une position (x, y) ; `proposer()` trie les recettes par distance à ce point et affiche les 3 plus proches. Une envie est une position prédéfinie avec un filtre : « Envie de douceur » (0,18 ; 0,30) et « Besoin de réconfort » (0,18 ; 0,85) parmi les recettes sucrées, « Grosse faim » (0,85 ; 0,90) et « Envie de léger » (0,80 ; 0,12) parmi les salées. « Selon ce qu'il me reste aujourd'hui » calcule `objectif − calories du jour` (`journalGoal`, `journalData`) et ne garde que les recettes en dessous de ce reste.
+Les points trop proches sont écartés. Depuis la V12, les recettes exclues par les filtres sont estompées (classe `hors`) et jamais proposées. Toucher la carte (ou un point) donne une position (x, y) ; `proposer()` trie les recettes par distance à ce point et affiche les 3 plus proches. Une envie est une position prédéfinie avec un filtre : « Envie de douceur » (0,18 ; 0,30) et « Besoin de réconfort » (0,18 ; 0,85) parmi les recettes sucrées, « Grosse faim » (0,85 ; 0,90) et « Envie de léger » (0,80 ; 0,12) parmi les salées. « Selon ce qu'il me reste aujourd'hui » calcule `objectif − calories du jour` (`journalGoal`, `journalData`) et ne garde que les recettes en dessous de ce reste.
 
 Les points sont de vrais boutons (navigation au clavier, nom lu par les lecteurs d'écran) et les envies offrent une alternative au clic sur la carte.
 
@@ -363,7 +391,7 @@ Exemple : homme, 25 ans, 70 kg, 175 cm, activité modérée → MB = 1 674 kcal,
 | [Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-server/api/) | V3, V5, V6 | Base collaborative (erreurs possibles), surtout des produits emballés |
 | [TheMealDB](https://www.themealdb.com/api.php) | V1 à V3, V5 | En anglais, sans valeurs nutritionnelles |
 | [Spoonacular](https://spoonacular.com/food-api) | V4 | Clé personnelle, quota gratuit limité, résultats en anglais |
-| YouTube (lecteur `youtube-nocookie.com`) | V4 | Vidéos choisies par le script, à relire |
+| YouTube (lecteur `youtube-nocookie.com`) | V4, V12 | Vidéos choisies par le script, à relire |
 | YouTube Data API | script Python | Quota de 10 000 unités par jour, 100 par recherche |
 
 ## Règles de sécurité et de qualité

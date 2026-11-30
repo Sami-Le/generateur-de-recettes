@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V11, `index10.html`) et la page des recettes protéinées (`index3.html`).
+Ce guide explique comment utiliser la version actuelle du site (V12, `index11.html`).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
@@ -13,7 +13,7 @@ flowchart LR
     C --> D["Journal : ajouter<br/>les aliments du jour"]
     D --> E["Historique : suivre<br/>la semaine"]
     E --> D
-    D -.-> F["Recettes protéinées :<br/>ajouter une portion"]
+    D -.-> F["Recettes : filtres,<br/>Cuisiner ou + 1 portion"]
     F -.-> D
 ```
 
@@ -103,14 +103,27 @@ Onglet **Historique** :
   - petit cadre pointillé : pas de saisie ce jour-là.
 - Le tableau détaille chaque jour (calories, écart à l'objectif, protéines, glucides, lipides, eau). Le bouton **Ouvrir** affiche le journal de ce jour pour le compléter.
 
-## 4. Choisir une recette avec la carte des envies (V11)
+## 4. Trouver une recette (onglet Recettes, V12)
 
-En haut de l'onglet **Cuisiner**, la **carte des envies** place chaque recette sur deux axes : **sucré** à gauche, **salé** à droite ; **léger** en bas, **copieux** en haut. La couleur indique le type (collation sucrée, collation salée, repas) et la taille du point la quantité de protéines.
+L'onglet **Recettes** réunit les 12 recettes françaises du site, avec leurs calories, protéines et sucres par portion.
+
+- **Filtres à cocher**, qui se combinent :
+  - **Riche en protéines** : 20 g de protéines ou plus par portion ;
+  - **Faible en sucres** : 5 g de sucres ou moins pour 100 g de plat (seuil de la mention « faible teneur en sucres ») ;
+  - **Végétarien** ; **Rapide** : 15 minutes ou moins.
+- **Recherche** par nom ou par ingrédient (ex. « thon », « banane ») et choix du type (repas, collation sucrée, collation salée).
+- Sur chaque recette : une image et **Voir la vidéo** quand une vidéo a été trouvée, **Cuisiner** (mode guidé à la voix, section 6) et **+ 1 portion au journal** (ajoutée au repas de l'heure : petit-déjeuner avant 10 h, déjeuner avant 15 h, collations avant 18 h, dîner ensuite).
+- En bas de l'onglet, **Plus d'idées** ouvre une recherche dans la base anglaise TheMealDB (section 7).
+
+## 5. Choisir une recette avec la carte des envies (V11)
+
+Sous la liste, la **carte des envies** place chaque recette sur deux axes : **sucré** à gauche, **salé** à droite ; **léger** en bas, **copieux** en haut. La couleur indique le type (collation sucrée, collation salée, repas) et la taille du point la quantité de protéines.
 
 - **Touche la carte** à l'endroit qui correspond à ton envie : un repère s'affiche et les 3 recettes les plus proches sont proposées en dessous.
 - **Ou choisis une envie** : « Envie de douceur », « Besoin de réconfort », « Grosse faim », « Envie de léger ».
 - **« Selon ce qu'il me reste aujourd'hui »** lit ton journal du jour et ton objectif : le site ne propose que des recettes qui rentrent dans les calories restantes (ou les plus légères si l'objectif est déjà atteint).
 - Toucher un point montre la recette et ses voisines ; le bouton **Cuisiner** lance le mode guidé à la voix.
+- Les filtres cochés s'appliquent aussi à la carte : les recettes exclues sont estompées et ne sont pas proposées.
 
 ```mermaid
 flowchart LR
@@ -120,9 +133,9 @@ flowchart LR
     T --> C["Cuisiner<br/>mode guidé à la voix"]
 ```
 
-## 5. Cuisiner une recette pas à pas, à la voix
+## 6. Cuisiner une recette pas à pas, à la voix
 
-Onglet **Cuisiner** : choisis une des recettes protéinées et clique sur **Cuisiner**. La recette s'affiche en grand, une étape à la fois, et le site la lit à voix haute : les ingrédients d'abord, puis chaque étape.
+Onglet **Recettes** : clique sur **Cuisiner** sous une recette. La recette s'affiche en grand, une étape à la fois, et le site la lit à voix haute : les ingrédients d'abord, puis chaque étape.
 
 Depuis la V9, la voix est la même sur tous les appareils (voix Piper enregistrée dans des fichiers audio) ; la voix utilisée est indiquée en bas de l'écran. Si un texte n'a pas de fichier audio, le site utilise la voix du navigateur.
 
@@ -156,12 +169,11 @@ stateDiagram-v2
 
 > Les commandes vocales marchent dans Chrome, Edge et Safari, pas dans Firefox (la lecture à voix haute et les boutons, si). Le micro ne fonctionne que sur le site en ligne (https) ou en local (`localhost`).
 
-## 6. Trouver des idées de repas
+## 7. Plus d'idées (recettes en anglais)
 
-- Onglet **Idées de repas** : indique des ingrédients séparés par des virgules (ex. « poulet, riz ») pour obtenir des recettes de la base TheMealDB (en anglais, sans valeurs nutritionnelles : tu saisis les calories de ta portion).
-- Page **Recettes protéinées** (`index3.html`, lien en haut de la page) : 12 recettes françaises avec calories et macros calculées. Filtre par type (repas, collation sucrée, collation salée), par protéines minimales, ou cherche un ingrédient. Le bouton **Ajouter 1 portion** l'ajoute au journal avec ses vraies valeurs.
+En bas de l'onglet **Recettes**, ouvre **Plus d'idées** et indique des ingrédients séparés par des virgules (ex. « poulet, riz ») : le site cherche des recettes dans la base TheMealDB (en anglais, sans valeurs nutritionnelles ; tu saisis les calories de ta portion pour l'ajouter au journal). Les filtres ne s'appliquent pas à ces recettes.
 
-## 7. Où sont mes données ?
+## 8. Où sont mes données ?
 
 Tout est enregistré **dans ton navigateur** (localStorage) : il n'y a pas de compte. Conséquences :
 

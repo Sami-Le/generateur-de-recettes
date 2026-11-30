@@ -6,7 +6,7 @@ Usage (depuis la racine du dépôt) :
   python scripts/ciqual_vers_json.py chemin/vers/table_ciqual.xlsx
 
 Le script garde, pour chaque aliment : code Ciqual, nom, groupe, et pour 100 g :
-énergie (kcal), protéines, glucides, lipides (g).
+énergie (kcal), protéines, glucides, lipides et sucres (g).
 Conventions de la table : "traces" -> 0 ; "< x" -> x / 2 ; "-" ou vide -> inconnu.
 Les aliments sans valeur d'énergie sont ignorés (on ne peut pas les compter dans le journal).
 """
@@ -37,7 +37,9 @@ COLONNES = {
     "p": [["proteines", "jones"], ["proteines", "6.25"], ["proteines", "g 100"]],
     "c": [["glucides", "g 100"]],
     "f": [["lipides", "g 100"]],
+    "s": [["sucres", "g 100"]],
 }
+FACULTATIVES = {"s"}   # colonnes ajoutées après coup : absentes d'anciennes tables, sans bloquer
 
 
 def trouver_colonnes(entetes):
@@ -49,7 +51,7 @@ def trouver_colonnes(entetes):
             idx = next((i for i, n in enumerate(noms) if all(m in n for m in mots)), None)
             if idx is not None and idx not in trouve.setdefault(cle, []):
                 trouve[cle].append(idx)
-        if not trouve.get(cle):
+        if not trouve.get(cle) and cle not in FACULTATIVES:
             sys.exit(f"Colonne introuvable pour « {cle} ». En-têtes lus :\n- " + "\n- ".join(map(str, entetes)))
     return trouve
 
@@ -137,15 +139,16 @@ def main():
         code = premiere(l, col["code"], False)
         groupe = premiere(l, col["groupe"], False)
         aliments.append([code, nom, groupe, round(kcal),
-                         arrondi(premiere(l, col["p"])), arrondi(premiere(l, col["c"])), arrondi(premiere(l, col["f"]))])
+                         arrondi(premiere(l, col["p"])), arrondi(premiere(l, col["c"])), arrondi(premiere(l, col["f"])),
+                         arrondi(premiere(l, col["s"])) if col.get("s") else None])
 
     aliments.sort(key=lambda a: norm(a[1]))
     donnees = {
         "source": "Table de composition nutritionnelle des aliments Ciqual, ANSES",
         "url": "https://ciqual.anses.fr/",
         "fichier": os.path.basename(sys.argv[1]),
-        "colonnes": ["code", "nom", "groupe", "kcal", "p", "c", "f"],
-        "unite": "pour 100 g ; p, c, f en grammes ; null = valeur inconnue",
+        "colonnes": ["code", "nom", "groupe", "kcal", "p", "c", "f", "s"],
+        "unite": "pour 100 g ; p (protéines), c (glucides), f (lipides), s (sucres) en grammes ; null = valeur inconnue",
         "aliments": aliments,
     }
     with open(SORTIE, "w", encoding="utf-8") as f:

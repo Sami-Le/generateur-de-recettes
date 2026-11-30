@@ -1,11 +1,15 @@
 """Ajoute une vidéo YouTube (identifiant, titre, chaîne, miniature) à chaque recette de recettes.json.
 
-Usage (depuis la racine du dépôt) :
-  export YOUTUBE_API_KEY="ta_cle"        (PowerShell : $env:YOUTUBE_API_KEY="ta_cle")
-  python scripts/trouver_videos.py
+Usage :
+  - sur GitHub (recommandé) : onglet Actions → « Trouver les vidéos des recettes » → Run workflow
+    (la clé est rangée dans les secrets du dépôt sous le nom YOUTUBE_API_KEY) ;
+  - en local, depuis la racine du dépôt :
+      export YOUTUBE_API_KEY="ta_cle"        (PowerShell : $env:YOUTUBE_API_KEY="ta_cle")
+      python scripts/trouver_videos.py
 
 Coût : environ 100 unités de quota par recette sans vidéo (quota par défaut : 10 000 par jour).
-Les recettes qui ont déjà une vidéo sont ignorées. Vérifie les vidéos avant de publier.
+Les recettes qui ont déjà une vidéo sont ignorées, sauf celles listées dans la variable REFAIRE
+(identifiants séparés par des virgules, ex. REFAIRE=bowl_poulet_riz). Vérifie les vidéos trouvées.
 """
 import html
 import json
@@ -54,7 +58,11 @@ def main():
         sys.exit("Définis la variable d'environnement YOUTUBE_API_KEY.")
     with open(FICHIER, encoding="utf-8") as f:
         db = json.load(f)
+    refaire = set(filter(None, os.environ.get("REFAIRE", "").replace(" ", "").split(",")))
     for r in db["recettes"]:
+        if r["id"] in refaire:
+            for k in ("video", "video_titre", "video_chaine", "image"):
+                r.pop(k, None)
         if r.get("video"):
             print("déjà fait :", r["nom"])
             continue
@@ -69,7 +77,7 @@ def main():
         else:
             print("aucun résultat :", r["nom"])
     with open(FICHIER, "w", encoding="utf-8") as f:
-        json.dump(db, f, ensure_ascii=False, indent=1)
+        json.dump(db, f, ensure_ascii=False, separators=(",", ":"))
     print(FICHIER, "mis à jour.")
 
 
