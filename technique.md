@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index8.html"]
+        H["index0.html à index9.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -55,6 +55,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index6.html` | V7 : V6 + icônes, tolérance aux fautes, graphisme retouché |
 | `index7.html` | V8 : V7 + onglet Cuisiner guidé à la voix |
 | `index8.html` | V9 : V8 + même voix partout (fichiers audio Piper) |
+| `index9.html` | V10 : V9 + scan du code-barres par la caméra |
 | `recettes.json` | Ingrédients (valeurs pour 100 g) et recettes de la V4 |
 | `aliments.json` | Table Ciqual 2025 convertie : environ 3 300 aliments génériques (valeurs pour 100 g) |
 | `grist-widget.html` | Vue personnalisée Grist chargée par URL (test du cours) |
@@ -100,6 +101,7 @@ flowchart TD
 | `ouvrirGuide(i)` / `aller(n)` / `fermerGuide()` | V8 : mode cuisine, une étape à la fois |
 | `dire(texte)` | V8 : lecture à voix haute (synthèse vocale du navigateur) ; V9 : joue d'abord le fichier MP3 du texte s'il existe |
 | `clipPour(texte)` / `taire()` / `parle()` | V9 : fichier audio d'un texte, arrêt de la voix, voix en cours |
+| `demarrerScan()` / `arreterScan()` / `codeValide(c)` | V10 : caméra, lecture du code-barres, vérification du chiffre de contrôle |
 | `demarrerEcoute()` / `commande(texte)` | V8 : reconnaissance vocale et commandes |
 | `renderHistory()` | Calcule et affiche le résumé, le graphique et le tableau des 7 jours |
 | `dayTotals(clé)` | Totaux d'un jour, **sans créer d'entrée vide** dans le journal |
@@ -278,6 +280,27 @@ flowchart LR
 - Le script peut tourner sur GitHub (workflow `.github/workflows/voix.yml`, lancé à la main depuis l'onglet Actions ou automatiquement quand `recettes.json` change) : il télécharge la voix, génère les MP3 et les enregistre dans le dépôt par un commit automatique.
 - La commande « stop » met le fichier en pause ; pendant la lecture d'un fichier, seule « stop » est écoutée, comme avec la voix du navigateur.
 
+### Scan du code-barres (V10)
+
+```mermaid
+flowchart TD
+    B["Bouton Scanner"] --> C{"BarcodeDetector<br/>dans le navigateur ?"}
+    C -->|"oui (Chrome/Edge Android, Chrome macOS…)"| D["getUserMedia : caméra arrière<br/>detect() toutes les 150 ms"]
+    C -->|"non (Firefox, Safari, Windows…)"| Z["Chargement de ZXing<br/>(une seule fois, depuis jsDelivr)"]
+    Z --> E["decodeFromConstraints : caméra + décodage"]
+    D --> V{"Chiffre de contrôle<br/>EAN-13 / EAN-8 / UPC-A valide ?"}
+    E --> V
+    V -->|"non"| D
+    V -->|"oui"| S["Arrêt de la caméra"]
+    S --> O["byCode() : fiche Open Food Facts"]
+    O --> Q["Choix de la quantité, ajout au journal"]
+```
+
+- Deux moteurs : le détecteur de codes-barres intégré au navigateur (`BarcodeDetector`, sans téléchargement) et, sinon, la bibliothèque libre ZXing (`@zxing/browser` 0.1.5, environ 400 Ko), chargée seulement au premier scan.
+- Formats lus : EAN-13, EAN-8, UPC-A, UPC-E (les codes des produits alimentaires). Le chiffre de contrôle est vérifié pour écarter les lectures erronées.
+- La caméra est coupée dès qu'un code est lu, avec le bouton **Arrêter la caméra**, en fermant le panneau, en changeant d'onglet ou quand la page passe en arrière-plan.
+- `getUserMedia` n'est autorisé que sur une page sécurisée : GitHub Pages (https) ou `localhost`. Aucune image n'est enregistrée ni envoyée : seul le numéro lu part vers Open Food Facts.
+
 ### Historique sur 7 jours
 
 ```mermaid
@@ -333,6 +356,6 @@ Exemple : homme, 25 ans, 70 kg, 175 cm, activité modérée → MB = 1 674 kcal,
 
 - Données liées à un seul navigateur, sans compte ni synchronisation.
 - Valeurs des ingrédients de `recettes.json` approximatives, à vérifier avec la table Ciqual de l'ANSES.
-- Pas de scan de code-barres par la caméra (code saisi à la main).
+- Scan du code-barres : dépend de la caméra et de la lumière ; certains vieux navigateurs n'ont pas accès à la caméra (saisie manuelle possible).
 - Commandes vocales absentes de Firefox ; la reconnaissance dépend du navigateur et de la qualité du micro.
 - Aucun test automatique : les tests sont faits à la main dans le navigateur.

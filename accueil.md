@@ -24,7 +24,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 
 ```mermaid
 flowchart TD
-    A["Accueil<br/>index.html"] --> V9["V9 actuelle<br/>index8.html"]
+    A["Accueil<br/>index.html"] --> V10["V10 actuelle<br/>index9.html"]
+    A --> V9["V9 Voix Piper<br/>index8.html"]
     A --> V8["V8 Cuisiner à la voix<br/>index7.html"]
     A --> V7["V7 Icônes et fautes<br/>index6.html"]
     A --> V6["V6 Ciqual<br/>index5.html"]
@@ -35,12 +36,12 @@ flowchart TD
     A --> V1["V1 Recettes par ingrédients<br/>index0.html"]
     A --> G["Test Grist<br/>grist-widget.html"]
 
-    V9 --> J["Onglet Journal"]
-    V9 --> H["Onglet Historique"]
-    V9 --> C["Onglet Cuisiner<br/>mode guidé à la voix"]
-    V9 --> I["Onglet Idées de repas"]
-    V9 --> P["Onglet Profil"]
-    V9 <-->|"lien et journal partagé"| V4
+    V10 --> J["Onglet Journal"]
+    V10 --> H["Onglet Historique"]
+    V10 --> C["Onglet Cuisiner<br/>mode guidé à la voix"]
+    V10 --> I["Onglet Idées de repas"]
+    V10 --> P["Onglet Profil"]
+    V10 <-->|"lien et journal partagé"| V4
 ```
 
 ## Évolution du projet
@@ -59,6 +60,7 @@ timeline
     V7 index6.html : Icônes par famille d'aliments : Tolérance aux fautes de frappe : Graphisme retouché
     V8 index7.html : Recettes guidées pas à pas : Lecture à voix haute : Commandes vocales
     V9 index8.html : Même voix sur tous les appareils : Fichiers audio générés avec Piper
+    V10 index9.html : Scan du code-barres avec la caméra
 ```
 
 | Version | Fichier | Nouveautés |
@@ -72,6 +74,7 @@ timeline
 | V7 | `index6.html` | Icônes par famille d'aliments, recherche tolérante aux fautes de frappe, boutons de quantité rapide, flèches de jour, graphisme retouché |
 | V8 | `index7.html` | Onglet Cuisiner : les recettes de `recettes.json` guidées pas à pas, lues à voix haute, avec commandes vocales (« suivant », « précédent », « répète », « stop ») |
 | V9 | `index8.html` | Même voix sur tous les appareils : les textes des recettes sont lus depuis des fichiers MP3 générés avec Piper (`scripts/generer_audio.py`), avec repli sur la voix du navigateur |
+| V10 | `index9.html` | Bouton **Scanner** : le code-barres d'un produit est lu avec la caméra du téléphone ou de l'ordinateur, puis cherché dans Open Food Facts |
 
 ## Technologies
 

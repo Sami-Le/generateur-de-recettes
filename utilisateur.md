@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V9, `index8.html`) et la page des recettes protéinées (`index3.html`).
+Ce guide explique comment utiliser la version actuelle du site (V10, `index9.html`) et la page des recettes protéinées (`index3.html`).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
@@ -65,6 +65,8 @@ Onglet **Journal** :
 5. Clique sur **Ajouter au journal**.
 
 Le résumé du jour affiche les calories consommées par rapport à l'objectif, ce qui reste (ou le dépassement), une barre de progression, les macros en grammes et en pourcentage, et l'eau bue (boutons −250 / +250 ml). Chaque aliment du journal garde son icône, sa quantité et sa source (Ciqual ou la marque). La croix supprime un aliment.
+
+**Scanner un code-barres (V10)** : dans le panneau d'ajout, clique sur **Scanner** et autorise la caméra. Place le code-barres de l'emballage dans le cadre blanc : dès qu'il est lu, le produit s'affiche et il ne reste qu'à indiquer la quantité. **Arrêter la caméra** ferme le scan. Sur téléphone, c'est la caméra arrière qui est utilisée. Si la caméra est refusée ou absente, tape les chiffres sous le code-barres dans le champ prévu.
 
 ```mermaid
 sequenceDiagram
@@ -160,6 +162,8 @@ Tout est enregistré **dans ton navigateur** (localStorage) : il n'y a pas de co
 | Mon historique est vide | Les données sont propres à chaque navigateur : utilise celui où tu as rempli ton journal. |
 | Le bouton « Activer les commandes vocales » n'apparaît pas | Le navigateur ne gère pas la reconnaissance vocale (Firefox) : utilise Chrome, Edge ou Safari. |
 | « Micro refusé » | Autorise le micro pour le site (icône à gauche de l'adresse), puis réactive les commandes vocales. |
+| « Accès à la caméra refusé » | Autorise la caméra pour le site (icône à gauche de l'adresse), puis clique à nouveau sur Scanner. |
+| Le scan ne lit pas le code | Éclaire bien l'emballage, tiens le téléphone à 10–20 cm et le code bien droit dans le cadre ; sinon tape les chiffres. |
 | Le site ne parle pas | Vérifie le volume et la case « Lire les étapes à voix haute » ; sur iPhone, le mode silencieux coupe la voix. |
 
 Les valeurs affichées sont des **estimations indicatives**, pas un avis médical ni diététique.

@@ -149,6 +149,7 @@ flowchart LR
 | `index3.html` n'affiche aucune recette, ou `index5.html` affiche « La table Ciqual n'a pas pu être chargée » | Fichier ouvert par double-clic | Passer par `python -m http.server` |
 | L'action « Générer la voix des recettes » échoue à l'étape « Enregistrer les fichiers dans le dépôt » | Droits d'écriture des actions désactivés | Settings → Actions → General → Workflow permissions : « Read and write permissions » |
 | L'action échoue à l'étape « Télécharger la voix » | Nom de voix inexistant | Vérifier le nom exact (ex. `fr_FR-siwis-medium`) et relancer |
+| Le bouton Scanner affiche « La caméra n'est pas disponible ici » | Page ouverte par double-clic (`file://`) | Passer par `python -m http.server` ou tester sur GitHub Pages (https) |
 | `generer_audio.py` affiche « Modèle introuvable » | Voix pas encore téléchargée | Refaire l'étape 7.2 depuis la racine du dépôt |
 | `pip install piper-tts` échoue | Version de Python trop ancienne ou non prise en charge | Installer Python 3.11 à 3.13 depuis python.org et réessayer |
 | Le script Ciqual affiche « Colonne introuvable » | L'ANSES a renommé une colonne | Le script liste les en-têtes lus : ajouter le nouveau libellé dans `COLONNES` |
