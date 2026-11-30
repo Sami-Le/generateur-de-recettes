@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index9.html"]
+        H["index0.html à index10.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -56,6 +56,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index7.html` | V8 : V7 + onglet Cuisiner guidé à la voix |
 | `index8.html` | V9 : V8 + même voix partout (fichiers audio Piper) |
 | `index9.html` | V10 : V9 + scan du code-barres par la caméra |
+| `index10.html` | V11 : V10 + carte des envies (onglet Cuisiner) |
 | `recettes.json` | Ingrédients (valeurs pour 100 g) et recettes de la V4 |
 | `aliments.json` | Table Ciqual 2025 convertie : environ 3 300 aliments génériques (valeurs pour 100 g) |
 | `grist-widget.html` | Vue personnalisée Grist chargée par URL (test du cours) |
@@ -102,6 +103,7 @@ flowchart TD
 | `dire(texte)` | V8 : lecture à voix haute (synthèse vocale du navigateur) ; V9 : joue d'abord le fichier MP3 du texte s'il existe |
 | `clipPour(texte)` / `taire()` / `parle()` | V9 : fichier audio d'un texte, arrêt de la voix, voix en cours |
 | `demarrerScan()` / `arreterScan()` / `codeValide(c)` | V10 : caméra, lecture du code-barres, vérification du chiffre de contrôle |
+| `placerRecettes()` / `dessinerCarte()` / `proposer(x, y)` / `envie(cle)` | V11 : position des recettes sur la carte, dessin, recettes les plus proches, envies prédéfinies |
 | `demarrerEcoute()` / `commande(texte)` | V8 : reconnaissance vocale et commandes |
 | `renderHistory()` | Calcule et affiche le résumé, le graphique et le tableau des 7 jours |
 | `dayTotals(clé)` | Totaux d'un jour, **sans créer d'entrée vide** dans le journal |
@@ -300,6 +302,18 @@ flowchart TD
 - Formats lus : EAN-13, EAN-8, UPC-A, UPC-E (les codes des produits alimentaires). Le chiffre de contrôle est vérifié pour écarter les lectures erronées.
 - La caméra est coupée dès qu'un code est lu, avec le bouton **Arrêter la caméra**, en fermant le panneau, en changeant d'onglet ou quand la page passe en arrière-plan.
 - `getUserMedia` n'est autorisé que sur une page sécurisée : GitHub Pages (https) ou `localhost`. Aucune image n'est enregistrée ni envoyée : seul le numéro lu part vers Open Food Facts.
+
+### Carte des envies (V11)
+
+Chaque recette de `recettes.json` reçoit une position sur une carte carrée de 0 à 1, calculée à partir de sa nutrition par portion (`parPortion`) :
+
+- **x (sucré → salé)** : base selon le type (collation sucrée 0,18 ; collation salée 0,62 ; repas 0,82), ajustée selon la part des glucides dans les calories, puis limitée entre 0,06 et 0,94 ;
+- **y (léger → copieux)** : calories par portion ramenées entre la recette la plus légère (0,08) et la plus copieuse (0,92) ;
+- **taille du point** : protéines par portion ; **couleur** : type de recette.
+
+Les points trop proches sont écartés. Toucher la carte (ou un point) donne une position (x, y) ; `proposer()` trie les recettes par distance à ce point et affiche les 3 plus proches. Une envie est une position prédéfinie avec un filtre : « Envie de douceur » (0,18 ; 0,30) et « Besoin de réconfort » (0,18 ; 0,85) parmi les recettes sucrées, « Grosse faim » (0,85 ; 0,90) et « Envie de léger » (0,80 ; 0,12) parmi les salées. « Selon ce qu'il me reste aujourd'hui » calcule `objectif − calories du jour` (`journalGoal`, `journalData`) et ne garde que les recettes en dessous de ce reste.
+
+Les points sont de vrais boutons (navigation au clavier, nom lu par les lecteurs d'écran) et les envies offrent une alternative au clic sur la carte.
 
 ### Historique sur 7 jours
 

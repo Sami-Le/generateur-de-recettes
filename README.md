@@ -18,6 +18,7 @@ Projet réalisé dans le cadre du cours de programmation Web (Master Numérique,
 | `index7.html` | Version 8 : onglet Cuisiner, recettes guidées pas à pas à la voix |
 | `index8.html` | Version 9 : même voix sur tous les appareils (fichiers audio générés avec Piper) |
 | `index9.html` | Version 10 : scan du code-barres avec la caméra |
+| `index10.html` | Version 11 : carte des envies pour choisir une recette |
 | `audio/` | Voix des recettes en MP3, générée par `scripts/generer_audio.py` (automatiquement par GitHub Actions, `.github/workflows/voix.yml`) |
 | `aliments.json` | Table Ciqual 2025 convertie (aliments génériques, valeurs pour 100 g) |
 | `recettes.json` | Données de la V4 : tableau d'ingrédients et recettes |
@@ -53,7 +54,7 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | V8 | Mode recette guidé à la voix : lecture des étapes, commandes « suivant », « précédent », « répète », « stop » (livrée) |
 | V9 | Même voix sur tous les appareils : fichiers audio générés avec Piper (livrée) |
 | V10 | Scan de code-barres avec la caméra (livrée) |
-| V11 | Carte conceptuelle et/ou roue des émotions pour choisir une recette |
+| V11 | Carte des envies (carte conceptuelle + envies) pour choisir une recette (livrée) |
 | Suite | Plus de recettes françaises, valeurs de `recettes.json` vérifiées avec Ciqual, FatSecret via un serveur relais |
 | Piste | Veille automatique de recettes populaires (tâche planifiée qui met à jour un fichier JSON après relecture humaine) |
 

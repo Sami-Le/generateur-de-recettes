@@ -24,7 +24,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 
 ```mermaid
 flowchart TD
-    A["Accueil<br/>index.html"] --> V10["V10 actuelle<br/>index9.html"]
+    A["Accueil<br/>index.html"] --> V11["V11 actuelle<br/>index10.html"]
+    A --> V10["V10 Scan code-barres<br/>index9.html"]
     A --> V9["V9 Voix Piper<br/>index8.html"]
     A --> V8["V8 Cuisiner à la voix<br/>index7.html"]
     A --> V7["V7 Icônes et fautes<br/>index6.html"]
@@ -36,12 +37,12 @@ flowchart TD
     A --> V1["V1 Recettes par ingrédients<br/>index0.html"]
     A --> G["Test Grist<br/>grist-widget.html"]
 
-    V10 --> J["Onglet Journal"]
-    V10 --> H["Onglet Historique"]
-    V10 --> C["Onglet Cuisiner<br/>mode guidé à la voix"]
-    V10 --> I["Onglet Idées de repas"]
-    V10 --> P["Onglet Profil"]
-    V10 <-->|"lien et journal partagé"| V4
+    V11 --> J["Onglet Journal"]
+    V11 --> H["Onglet Historique"]
+    V11 --> C["Onglet Cuisiner<br/>carte des envies, mode guidé à la voix"]
+    V11 --> I["Onglet Idées de repas"]
+    V11 --> P["Onglet Profil"]
+    V11 <-->|"lien et journal partagé"| V4
 ```
 
 ## Évolution du projet
@@ -61,6 +62,7 @@ timeline
     V8 index7.html : Recettes guidées pas à pas : Lecture à voix haute : Commandes vocales
     V9 index8.html : Même voix sur tous les appareils : Fichiers audio générés avec Piper
     V10 index9.html : Scan du code-barres avec la caméra
+    V11 index10.html : Carte des envies : Choisir une recette selon son envie ou ses calories restantes
 ```
 
 | Version | Fichier | Nouveautés |
@@ -75,6 +77,7 @@ timeline
 | V8 | `index7.html` | Onglet Cuisiner : les recettes de `recettes.json` guidées pas à pas, lues à voix haute, avec commandes vocales (« suivant », « précédent », « répète », « stop ») |
 | V9 | `index8.html` | Même voix sur tous les appareils : les textes des recettes sont lus depuis des fichiers MP3 générés avec Piper (`scripts/generer_audio.py`), avec repli sur la voix du navigateur |
 | V10 | `index9.html` | Bouton **Scanner** : le code-barres d'un produit est lu avec la caméra du téléphone ou de l'ordinateur, puis cherché dans Open Food Facts |
+| V11 | `index10.html` | **Carte des envies** (onglet Cuisiner) : les recettes placées sur une carte sucré ↔ salé et léger ↔ copieux ; on touche la carte ou on choisit une envie (« Envie de douceur », « Grosse faim », « Selon ce qu'il me reste aujourd'hui »…) pour obtenir des propositions |
 
 ## Technologies
 
