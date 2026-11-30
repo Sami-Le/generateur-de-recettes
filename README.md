@@ -55,7 +55,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | V9 | Même voix sur tous les appareils : fichiers audio générés avec Piper (livrée) |
 | V10 | Scan de code-barres avec la caméra (livrée) |
 | V11 | Carte des envies (carte conceptuelle + envies) pour choisir une recette (livrée) |
-| Suite | Plus de recettes françaises, valeurs de `recettes.json` vérifiées avec Ciqual, FatSecret via un serveur relais |
+| Ciqual | Valeurs nutritionnelles des ingrédients de `recettes.json` vérifiées et alignées sur la table Ciqual 2025 (livré) |
+| Suite | Plus de recettes françaises, FatSecret via un serveur relais |
 | Piste | Veille automatique de recettes populaires (tâche planifiée qui met à jour un fichier JSON après relecture humaine) |
 
 ## Choix techniques
@@ -73,7 +74,7 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | Données tabulaires | Grist (vue personnalisée) |
 
 ## Limites connues
-- Les valeurs du tableau d'ingrédients de `recettes.json` sont approximatives et à vérifier avec la table Ciqual de l'ANSES.
+- Les valeurs des ingrédients de `recettes.json` viennent de la table Ciqual 2025 (code Ciqual noté pour chacun), sauf le cottage cheese, le skyr et la protéine whey, absents de la table : ce sont des estimations.
 - Seulement 12 recettes françaises pour l'instant.
 - Spoonacular : résultats en anglais, clé personnelle nécessaire, quota gratuit limité.
 - Open Food Facts est centrée sur les produits emballés, ses valeurs sont collaboratives et peuvent contenir des erreurs.

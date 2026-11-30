@@ -63,6 +63,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `scripts/trouver_videos.py` | Script local de remplissage des vidéos YouTube |
 | `scripts/ciqual_vers_json.py` | Script local de conversion de la table Ciqual |
 | `scripts/generer_audio.py` | Script qui génère la voix des recettes avec Piper |
+| `scripts/verifier_recettes_ciqual.py` | Script local qui compare les ingrédients de `recettes.json` à la table Ciqual et les met à jour |
 | `.github/workflows/voix.yml` | Workflow GitHub Actions qui lance ce script sur les serveurs de GitHub |
 | `audio/` | Fichiers MP3 des recettes et `voix.json` (lien texte → fichier, crédit de la voix) |
 | `accueil.md`, `utilisateur.md`, `technique.md`, `installation.md` | Documentation |
@@ -111,6 +112,12 @@ flowchart TD
 | `computeNeeds(enregistrer)` | Calcule métabolisme, dépense, objectif conseillé et macros |
 | `setGoal(valeur)` | Enregistre l'objectif dans `journalGoal` et met le journal à jour |
 | `esc(texte)` | Échappe le HTML avant tout affichage d'une donnée externe |
+
+## Valeurs nutritionnelles des recettes
+
+Dans `recettes.json`, chaque ingrédient a ses valeurs pour 100 g (`kcal`, `p`, `c`, `f`) et, quand il existe dans la table Ciqual, son code (`ciqual`). Depuis le 30/11, ces valeurs sont celles de la table Ciqual 2025 ; seuls le cottage cheese, le skyr et la protéine whey, absents de la table, gardent une estimation (champ `source`). Les plus gros écarts corrigés : thon au naturel (110 → 143 kcal), avocat (160 → 203 kcal), chocolat noir 70 % (glucides 35 → 26,9 g). Effet par portion : de −21 à +32 kcal selon la recette.
+
+`scripts/verifier_recettes_ciqual.py` affiche les écarts entre `recettes.json` et `aliments.json`, et les corrige avec `--ecrire` (à relancer après une nouvelle version de la table). Les noms des ingrédients ne changent pas, donc les textes lus par la voix non plus.
 
 ## Modèle de données (localStorage)
 
@@ -369,7 +376,7 @@ Exemple : homme, 25 ans, 70 kg, 175 cm, activité modérée → MB = 1 674 kcal,
 ## Limites connues
 
 - Données liées à un seul navigateur, sans compte ni synchronisation.
-- Valeurs des ingrédients de `recettes.json` approximatives, à vérifier avec la table Ciqual de l'ANSES.
+- Ingrédients de `recettes.json` : valeurs Ciqual 2025 (champ `ciqual` = code de l'aliment), sauf cottage cheese, skyr et whey, absents de la table (estimations, champ `source`).
 - Scan du code-barres : dépend de la caméra et de la lumière ; certains vieux navigateurs n'ont pas accès à la caméra (saisie manuelle possible).
 - Commandes vocales absentes de Firefox ; la reconnaissance dépend du navigateur et de la qualité du micro.
 - Aucun test automatique : les tests sont faits à la main dans le navigateur.

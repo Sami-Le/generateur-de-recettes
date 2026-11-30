@@ -103,6 +103,7 @@ Quand l'ANSES publie une nouvelle version de la table :
    ```
 
 4. Le script affiche le nombre d'aliments écrits dans `aliments.json`. Vérifier quelques valeurs dans le site, puis commiter `aliments.json`. Le fichier Excel lui-même n'a pas besoin d'être dans le dépôt.
+5. Mettre à jour les ingrédients des recettes avec la nouvelle table : `python scripts/verifier_recettes_ciqual.py` (affiche les écarts), puis `python scripts/verifier_recettes_ciqual.py --ecrire`, et commiter `recettes.json`.
 
 ### 7. Générer la voix des recettes (`audio/`)
 
