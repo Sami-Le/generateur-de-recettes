@@ -11,6 +11,10 @@ on:
         description: "Recettes dont il faut changer la vidéo (identifiants séparés par des virgules, ex. bowl_poulet_riz). Vide = seulement celles sans vidéo."
         required: false
         default: ""
+      choix:
+        description: "Vidéos choisies à la main : id_recette=lien YouTube, séparés par des virgules (ex. skyr_fraises_miel=https://youtu.be/XXXXXXXXXXX)."
+        required: false
+        default: ""
 
 permissions:
   contents: write   # pour enregistrer recettes.json dans le dépôt
@@ -31,6 +35,7 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           REFAIRE: ${{ inputs.refaire }}
+          CHOIX: ${{ inputs.choix }}
         run: |
           if [ -z "$YOUTUBE_API_KEY" ]; then
             echo "::error::Secret YOUTUBE_API_KEY absent : ajoute-le dans Settings → Secrets and variables → Actions."

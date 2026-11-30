@@ -72,7 +72,8 @@ Le script `scripts/trouver_videos.py` cherche une vidéo pour chaque recette de 
 1. Créer une clé « YouTube Data API v3 » dans la [Google Cloud Console](https://console.cloud.google.com/) : nouveau projet → « API et services » → « Bibliothèque » → activer **YouTube Data API v3** → « Identifiants » → « Créer des identifiants » → **Clé API**. Dans les restrictions de la clé, limiter l'API à « YouTube Data API v3 ».
 2. Sur GitHub, dans le dépôt : **Settings → Secrets and variables → Actions → New repository secret**, nom `YOUTUBE_API_KEY`, valeur : la clé. Elle n'apparaît jamais dans le code ni dans les journaux.
 3. Onglet **Actions → Trouver les vidéos des recettes → Run workflow**. Le champ « refaire » permet de changer la vidéo de certaines recettes (identifiants séparés par des virgules, ex. `bowl_poulet_riz`).
-4. Relire les vidéos trouvées sur le site (elles sont choisies automatiquement). Pour en changer une, relancer le workflow avec son identifiant dans « refaire ».
+4. Relire les vidéos trouvées sur le site (elles sont choisies automatiquement ; une vidéo n'est retenue que si son titre contient au moins 60 % des mots de la recette, sinon la recette reste sans vidéo). Pour en changer une, relancer le workflow avec son identifiant dans « refaire » : la vidéo refusée est notée dans `video_exclues` et ne revient plus.
+5. Pour imposer une vidéo précise, relancer le workflow en remplissant « choix » : `id_recette=lien YouTube`, séparés par des virgules (ex. `skyr_fraises_miel=https://youtu.be/XXXXXXXXXXX`).
 
 **Méthode B : sur ton ordinateur.**
 
