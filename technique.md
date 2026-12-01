@@ -118,9 +118,9 @@ flowchart TD
 
 ## Valeurs nutritionnelles des recettes
 
-Dans `recettes.json`, chaque ingrédient a ses valeurs pour 100 g (`kcal`, `p`, `c`, `f`) et, quand il existe dans la table Ciqual, son code (`ciqual`). Depuis le 30/11, ces valeurs sont celles de la table Ciqual 2025 ; seuls le cottage cheese, le skyr et la protéine whey, absents de la table, gardent une estimation (champ `source`). Les plus gros écarts corrigés : thon au naturel (110 → 143 kcal), avocat (160 → 203 kcal), chocolat noir 70 % (glucides 35 → 26,9 g). Effet par portion : de −21 à +32 kcal selon la recette.
+`recettes.json` contient 30 recettes (12 depuis la V4, 18 ajoutées le 01/12 : 8 repas, 4 collations salées, 6 collations sucrées), écrites à la main faute d'API gratuite de recettes en français. Chaque ingrédient a ses valeurs pour 100 g (`kcal`, `p`, `c`, `f`) et, quand il existe dans la table Ciqual, son code (`ciqual`). Depuis le 30/11, ces valeurs sont celles de la table Ciqual 2025 ; seuls le cottage cheese, le skyr et la protéine whey, absents de la table, gardent une estimation (champ `source`). Les plus gros écarts corrigés : thon au naturel (110 → 143 kcal), avocat (160 → 203 kcal), chocolat noir 70 % (glucides 35 → 26,9 g). Effet par portion : de −21 à +32 kcal selon la recette.
 
-`scripts/verifier_recettes_ciqual.py` affiche les écarts entre `recettes.json` et `aliments.json`, et les corrige avec `--ecrire` (à relancer après une nouvelle version de la table). Les noms des ingrédients ne changent pas, donc les textes lus par la voix non plus.
+`scripts/verifier_recettes_ciqual.py` affiche les écarts entre `recettes.json` et `aliments.json`, et les corrige avec `--ecrire` (à relancer après une nouvelle version de la table). Les noms des ingrédients ne changent pas, donc les textes lus par la voix non plus. Pour ajouter une recette : ajouter ses ingrédients avec leur code Ciqual, lancer `verifier_recettes_ciqual.py --ecrire`, puis pousser `recettes.json` ; les workflows génèrent la voix (automatiquement) et la vidéo (Run workflow « Trouver les vidéos des recettes »). Dans les textes lus, « de » devient « d' » devant une voyelle ou un h muet, mais pas devant « yaourt » ni « haricot » (h aspiré).
 
 ## Modèle de données (localStorage)
 

@@ -105,7 +105,7 @@ Onglet **Historique** :
 
 ## 4. Trouver une recette (onglet Recettes, V12)
 
-L'onglet **Recettes** réunit les 12 recettes françaises du site, avec leurs calories, protéines et sucres par portion.
+L'onglet **Recettes** réunit les 30 recettes françaises du site, avec leurs calories, protéines et sucres par portion.
 
 - **Filtres à cocher**, qui se combinent :
   - **Riche en protéines** : 20 g de protéines ou plus par portion ;

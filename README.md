@@ -35,7 +35,7 @@ Projet réalisé dans le cadre du cours de programmation Web (Master Numérique,
 Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnelles de chaque aliment et faire les additions. Le site automatise la recherche des aliments, le calcul des calories et des macros, et la comparaison avec un objectif quotidien.
 
 ## Version 4 : recettes protéinées
-- 12 recettes en français : 4 repas, 4 collations sucrées, 4 collations salées.
+- 30 recettes en français : 12 repas, 10 collations sucrées, 8 collations salées (dont 20 végétariennes), avec des ingrédients de la table Ciqual. Elles ont été rédigées pour le projet avec l'aide d'une IA et ne sont pas testées en cuisine ; les valeurs nutritionnelles sont calculées à partir de la table Ciqual.
 - La nutrition par portion est calculée automatiquement dans le navigateur à partir des ingrédients en grammes et d'un tableau d'ingrédients (calories, protéines, glucides, lipides pour 100 g).
 - Filtres : type de recette, protéines minimales par portion, recherche par nom ou ingrédient. Les résultats sont triés par protéines décroissantes.
 - Bouton pour ajouter une portion au journal alimentaire de la V3, avec les vraies valeurs.
@@ -77,7 +77,7 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 
 ## Limites connues
 - Les valeurs des ingrédients de `recettes.json` viennent de la table Ciqual 2025 (code Ciqual noté pour chacun), sauf le cottage cheese, le skyr et la protéine whey, absents de la table : ce sont des estimations.
-- Seulement 12 recettes françaises pour l'instant.
+- 30 recettes françaises : il n'existe pas d'API gratuite de recettes en français, elles sont écrites dans `recettes.json` (ingrédients rattachés à la table Ciqual).
 - Spoonacular : résultats en anglais, clé personnelle nécessaire, quota gratuit limité.
 - Open Food Facts est centrée sur les produits emballés, ses valeurs sont collaboratives et peuvent contenir des erreurs.
 - Les recettes tendance des réseaux sociaux ne peuvent pas être récupérées directement (API de recherche TikTok réservée aux chercheurs, API Instagram destinée aux comptes professionnels).

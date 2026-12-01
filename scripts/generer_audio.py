@@ -48,7 +48,8 @@ def textes_recette(r, ingredients):
     morceaux = []
     for x in r["ingredients"]:
         nom = ingredients.get(x["id"], {}).get("nom", x["id"])
-        de = "d'" if re.match(r"[aeiouyhàâéèêîôû]", nom, re.I) else "de "
+        # Élision comme dans la page : « d'huile », mais « de yaourt » et « de haricots » (h aspiré)
+        de = "d'" if re.match(r"(?!haricot)[aeiouhàâéèêîôûœ]", nom, re.I) else "de "
         morceaux.append(f"{fmt(x['g'])} grammes {de}{nom.lower()}")
     textes = [f"{r['nom']}. Ingrédients : " + ", ".join(morceaux) + ". Dis « suivant » quand tu es prêt."]
     n = len(r["etapes"])

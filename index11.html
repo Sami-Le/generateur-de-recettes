@@ -347,6 +347,7 @@
   </details>
   <p id="cuiStatus" aria-live="polite"></p>
   <div id="cuiList" class="cuilist"></div>
+  <p style="font-size:.85rem;color:var(--texte-2);margin:.8rem 0 1rem">Recettes rédigées pour le projet (avec l'aide d'une IA), non testées en cuisine ; valeurs nutritionnelles calculées à partir de la table Ciqual de l'ANSES. Les vidéos YouTube montrent des recettes proches, réalisées par leurs auteurs.</p>
 </section>
 
 <section id="tab-profil" hidden>
@@ -880,10 +881,21 @@ function placerRecettes(){
       x: Math.min(.94, Math.max(.06, base + (.5 - partGlucides) * .25)),
       y: yDeKcal(n.kcal)};
   });
-  // Écarte les points qui se chevauchent
-  for(let a = 0; a < positions.length; a++) for(let b = 0; b < a; b++){
-    const A = positions[a], B = positions[b];
-    if(Math.hypot(A.x - B.x, A.y - B.y) < .06) A.x = Math.min(.94, Math.max(.06, A.x + (A.x >= B.x ? .06 : -.06)));
+  // Écarte les points qui se chevauchent : on les repousse deux à deux, plusieurs fois (carte 4/3 : y compte 3/4)
+  const ECART = .065, borne = v => Math.min(.94, Math.max(.06, v));
+  for(let tour = 0; tour < 60; tour++){
+    let bouge = false;
+    for(let a = 0; a < positions.length; a++) for(let b = 0; b < a; b++){
+      const A = positions[a], B = positions[b];
+      let dx = A.x - B.x, dy = (A.y - B.y) * .75, d = Math.hypot(dx, dy);
+      if(d >= ECART) continue;
+      if(d < 1e-6){ dx = (a % 2 ? 1 : -1) * .01; dy = .005; d = Math.hypot(dx, dy); }
+      const pousse = (ECART - d) / 2 / d;
+      A.x = borne(A.x + dx * pousse); B.x = borne(B.x - dx * pousse);
+      A.y = borne(A.y + dy * pousse / .75); B.y = borne(B.y - dy * pousse / .75);
+      bouge = true;
+    }
+    if(!bouge) break;
   }
 }
 function yDeKcal(k){
@@ -1340,7 +1352,7 @@ function ouvrirGuide(i, bouton){
   etapes = [
     {num: "Ingrédients pour " + recette.portions + " portion" + (recette.portions > 1 ? "s" : ""),
      html: `<ul>${ing.map(x => `<li>${fmt(x.g)} g · ${esc(x.nom)}</li>`).join("")}</ul>`,
-     voix: `${recette.nom}. Ingrédients : ` + ing.map(x => `${fmt(x.g)} grammes ${/^[aeiouyhàâéèêîôû]/i.test(x.nom) ? "d'" : "de "}${x.nom.toLowerCase()}`).join(", ") + `. Dis « suivant » quand tu es prêt.`},
+     voix: `${recette.nom}. Ingrédients : ` + ing.map(x => `${fmt(x.g)} grammes ${/^(?!haricot)[aeiouhàâéèêîôûœ]/i.test(x.nom) ? "d'" : "de "}${x.nom.toLowerCase()}`).join(", ") + `. Dis « suivant » quand tu es prêt.`},
     ...recette.etapes.map((t, k) => ({num: `Étape ${k + 1} sur ${n}`, html: esc(t), voix: `Étape ${k + 1} sur ${n}. ${t}`})),
     {num: "C'est prêt", html: "fin", voix: "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal."}
   ];
