@@ -109,6 +109,9 @@ Pour les estimations nutritionnelles (facultatif) :
 1. Créer une clé sur [Google AI Studio](https://aistudio.google.com/) (menu **Get API key → Create API key**). Vérifier le niveau d'utilisation : le niveau gratuit a des quotas réduits et des conditions particulières dans l'Union européenne.
 2. Sur GitHub : **Settings → Secrets and variables → Actions → New repository secret**, nom `GEMINI_API_KEY`, valeur : la clé.
 3. Relancer le workflow. Sans cette clé, les vidéos sont quand même mises à jour, sans estimation.
+4. Pour tester les estimations sans dépenser le quota YouTube, cocher **seulement_estimations** au lancement : les vidéos de `videos.json` sont gardées et seules les estimations sont calculées.
+
+Si la recherche YouTube s'arrête en route (quota), les ingrédients non rafraîchis gardent les vidéos de la veille. Si Gemini est surchargé (erreur 503), le script réessaie 3 fois, puis reprend le lendemain.
 
 En local : `YOUTUBE_API_KEY=... GEMINI_API_KEY=... python scripts/videos_ingredients.py` (variables d'environnement, jamais dans le code).
 

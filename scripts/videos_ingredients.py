@@ -200,17 +200,47 @@ CONSIGNE = ("Voici la description d'une vidéo YouTube de recette. Extrais la li
             "d'ingrédients, réponds liste_trouvee=false et une liste vide. Ignore le sel, le poivre et l'eau.\n\nDescription :\n")
 
 
-def extraire_gemini(cle, modele, description):
-    corps = {"contents": [{"parts": [{"text": CONSIGNE + description[:6000]}]}],
-             "generationConfig": {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": SCHEMA}}, "temperature": 0}}
+def raison(e):
+    """Message d'erreur renvoyé par l'API (sans la clé), pour comprendre un refus."""
     try:
-        rep = appel_json(GEMINI.format(modele=modele), corps, {"x-goog-api-key": cle}, delai=60)
-    except urllib.error.HTTPError as e:
-        if e.code != 400:
+        err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
+        motif = (err.get("errors") or [{}])[0].get("reason") or err.get("status") or ""
+        return f"{motif} : {err.get('message', '')}"[:300]
+    except Exception:
+        return ""
+
+
+FORMAT_GEMINI = ["nouveau"]   # passe à « ancien » si l'API refuse responseFormat
+
+
+def appel_gemini(cle, modele, corps):
+    """Appel avec 3 nouvelles tentatives si Gemini est surchargé (503, 500)."""
+    for essai in range(4):
+        try:
+            return appel_json(GEMINI.format(modele=modele), corps, {"x-goog-api-key": cle}, delai=90)
+        except urllib.error.HTTPError as e:
+            if e.code in (500, 503) and essai < 3:
+                attente = 15 * (essai + 1)
+                print(f"Gemini surchargé ({e.code}), nouvel essai dans {attente} s")
+                time.sleep(attente)
+                continue
             raise
-        # Ancien format de configuration (selon la version de l'API)
-        corps["generationConfig"] = {"responseMimeType": "application/json", "responseJsonSchema": SCHEMA, "temperature": 0}
-        rep = appel_json(GEMINI.format(modele=modele), corps, {"x-goog-api-key": cle}, delai=60)
+
+
+def extraire_gemini(cle, modele, description):
+    texte_demande = {"contents": [{"parts": [{"text": CONSIGNE + description[:6000]}]}]}
+    nouveau = {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": SCHEMA}}, "temperature": 0}
+    ancien = {"responseMimeType": "application/json", "responseJsonSchema": SCHEMA, "temperature": 0}
+    if FORMAT_GEMINI[0] == "nouveau":
+        try:
+            rep = appel_gemini(cle, modele, {**texte_demande, "generationConfig": nouveau})
+        except urllib.error.HTTPError as e:
+            if e.code != 400:
+                raise
+            print("Format responseFormat refusé, passage à l'ancien format :", raison(e))
+            FORMAT_GEMINI[0] = "ancien"
+    if FORMAT_GEMINI[0] == "ancien":
+        rep = appel_gemini(cle, modele, {**texte_demande, "generationConfig": ancien})
     texte = "".join(p.get("text", "") for p in rep["candidates"][0]["content"]["parts"])
     texte = re.sub(r"^```(json)?|```$", "", texte.strip()).strip()
     return json.loads(texte)
@@ -254,23 +284,49 @@ def main():
     modele = os.environ.get("GEMINI_MODELE") or "gemini-3.8-flash"
     max_estim = int(os.environ.get("MAX_ESTIMATIONS") or 60)
 
+    seulement_estim = os.environ.get("SEULEMENT_ESTIMATIONS", "").lower() in ("true", "1", "oui")
+
+    # Vidéos de la dernière exécution : gardées pour les ingrédients qui ne sont pas rafraîchis
+    try:
+        ancien = json.load(open("videos.json", encoding="utf-8"))
+    except FileNotFoundError:
+        ancien = {"genere": "", "ingredients": {}}
     resultat = {"genere": datetime.date.today().isoformat(),
                 "source": "YouTube Data API v3 (recherche « recette + ingrédient », en français)", "ingredients": {}}
-    for ing in INGREDIENTS:
-        try:
-            liste = chercher_videos(cle_yt, ing)
-        except urllib.error.HTTPError as e:
-            print("Erreur HTTP", e.code, "pendant la recherche - arrêt (quota dépassé ou clé invalide ?)")
-            break
-        resultat["ingredients"][ing[0]] = {"nom": ing[1], "videos": liste}
-    # Détails (langue, description) pour écarter les vidéos qui ne sont pas en français
-    ids = sorted({v["id"] for e in resultat["ingredients"].values() for v in e["videos"]})
-    details = details_videos(cle_yt, ids) if ids else {}
-    for e in resultat["ingredients"].values():
-        e["videos"] = [v for v in e["videos"] if not details.get(v["id"], {}).get("langue") or details[v["id"]]["langue"].startswith("fr")][:PAR_INGREDIENT]
-        print(f"{e['nom']:22} {len(e['videos'])} vidéo(s)")
+    nouveaux = set()
+    if seulement_estim:
+        print("Estimations seulement : pas de nouvelle recherche YouTube.")
+        resultat = ancien
+    else:
+        for ing in INGREDIENTS:
+            try:
+                liste = chercher_videos(cle_yt, ing)
+            except urllib.error.HTTPError as e:
+                print("Erreur HTTP", e.code, "pendant la recherche - arrêt :", raison(e))
+                print("Les ingrédients suivants gardent les vidéos de la dernière exécution.")
+                break
+            resultat["ingredients"][ing[0]] = {"nom": ing[1], "videos": liste}
+            nouveaux.add(ing[0])
+        if not nouveaux:
+            print("Aucune recherche n'a abouti : on garde les vidéos de la dernière exécution.")
+            resultat = ancien
+        else:
+            for ing in INGREDIENTS:
+                if ing[0] not in resultat["ingredients"] and ing[0] in ancien["ingredients"]:
+                    resultat["ingredients"][ing[0]] = ancien["ingredients"][ing[0]]
     if not resultat["ingredients"]:
-        sys.exit("Aucune recherche n'a abouti : videos.json n'est pas modifié.")
+        sys.exit("Pas de vidéos : videos.json n'est pas créé.")
+    # Détails (langue, description) : 1 unité de quota par lot de 50 vidéos
+    ids = sorted({v["id"] for e in resultat["ingredients"].values() for v in e["videos"]})
+    try:
+        details = details_videos(cle_yt, ids) if ids else {}
+    except urllib.error.HTTPError as e:
+        print("Erreur HTTP", e.code, "pendant la lecture des descriptions :", raison(e))
+        details = {}
+    for k, e in resultat["ingredients"].items():
+        if k in nouveaux:   # vidéos non françaises écartées (seulement pour les nouvelles recherches)
+            e["videos"] = [v for v in e["videos"] if not details.get(v["id"], {}).get("langue") or details[v["id"]]["langue"].startswith("fr")][:PAR_INGREDIENT]
+        print(f"{e['nom']:22} {len(e['videos'])} vidéo(s){'' if k in nouveaux or seulement_estim else ' (dernière exécution)'}")
     json.dump(resultat, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     # Estimations nutritionnelles (facultatif)
@@ -296,7 +352,7 @@ def main():
                     extraction = extraire_gemini(cle_gemini, modele, desc)
                     est = estimer(extraction, ciqual)
                 except urllib.error.HTTPError as err:
-                    print("Gemini : erreur HTTP", err.code, "- arrêt des estimations pour cette fois")
+                    print("Gemini : erreur HTTP", err.code, "- arrêt des estimations pour cette fois :", raison(err))
                     break
                 except (KeyError, ValueError, json.JSONDecodeError) as err:
                     est = {"statut": "erreur", "detail": str(err)[:120]}
