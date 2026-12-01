@@ -224,6 +224,7 @@ def appel_gemini(cle, modele, corps):
         MODELE_ACTIF.extend([modele] + [m for m in MODELES_SECOURS if m != modele])
     while True:
         m = MODELE_ACTIF[0]
+        changer = False
         for essai in range(3):
             try:
                 return appel_json(GEMINI.format(modele=m), corps, {"x-goog-api-key": cle}, delai=90), m
@@ -235,9 +236,19 @@ def appel_gemini(cle, modele, corps):
                     continue
                 if e.code in (404, 500, 503) and len(MODELE_ACTIF) > 1:
                     print(f"Gemini {m} indisponible ({e.code}) : passage à {MODELE_ACTIF[1]}")
-                    MODELE_ACTIF.pop(0)
+                    changer = True
                     break
                 raise
+            except (TimeoutError, urllib.error.URLError) as e:
+                # Pas de réponse en 90 s : modèle saturé, on passe au suivant
+                if len(MODELE_ACTIF) > 1:
+                    print(f"Gemini {m} ne répond pas ({e}) : passage à {MODELE_ACTIF[1]}")
+                    changer = True
+                    break
+                raise
+        if not changer:
+            raise RuntimeError("Gemini : aucune réponse")
+        MODELE_ACTIF.pop(0)
 
 
 def extraire_gemini(cle, modele, description):
@@ -366,6 +377,10 @@ def main():
                     est = estimer(extraction, ciqual)
                 except urllib.error.HTTPError as err:
                     print("Gemini : erreur HTTP", err.code, "- arrêt des estimations pour cette fois :", raison(err))
+                    break
+                except (TimeoutError, urllib.error.URLError, OSError) as err:
+                    # Réseau ou Gemini sans réponse : on enregistre ce qui est déjà fait et on reprendra demain
+                    print("Gemini : pas de réponse (", err, ") - arrêt des estimations pour cette fois")
                     break
                 except (KeyError, ValueError, json.JSONDecodeError) as err:
                     est = {"statut": "erreur", "detail": str(err)[:120]}
