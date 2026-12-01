@@ -119,7 +119,16 @@ COURANTS = {
     "oeuf": "Oeuf cru", "farine": "Farine de blé tendre ou froment T65", "huile": "Huile d'olive vierge extra", "oignon": "Oignon, cru",
     "pates": "Pâtes sèches, standard, crues", "spaghetti": "Pâtes sèches, standard, crues", "penne": "Pâtes sèches, standard, crues",
     "tagliatelle": "Pâtes sèches, standard, crues", "macaroni": "Pâtes sèches, standard, crues",
+    "jambon": "Jambon cuit, supérieur", "jambon cru": "Jambon cru", "viande hachee": "Boeuf, steak haché 15% MG cru",
+    "boeuf hache": "Boeuf, steak haché 15% MG cru", "steak hache": "Boeuf, steak haché 15% MG cru",
+    "marron": "Châtaigne ou marron, appertisé", "chataigne": "Châtaigne ou marron, appertisé",
+    "graine soja": "Soja, graine entière", "soja jaune": "Soja, graine entière", "maizena": "Amidon de maïs ou fécule de maïs",
+    "fecule mais": "Amidon de maïs ou fécule de maïs", "pousse soja": "Graine germée de haricot mungo ou pousse de \"soja\", crue",
+    "lait soja": "Boisson au soja, nature, enrichie en calcium, préemballée", "boisson soja": "Boisson au soja, nature, enrichie en calcium, préemballée",
+    "lait amande": "Boisson à l'amande, préemballée (aliment moyen)", "lait avoine": "Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée",
 }
+# Aromates et assaisonnements : masse négligeable, comptés à 0 kcal (pas de correspondance hasardeuse)
+AROMATES = {"bouquet", "garni", "laurier", "thym", "romarin", "girofle", "sel", "poivre", "eau", "glacon", "muscade", "cannelle"}
 
 
 def mots(t):
@@ -159,21 +168,25 @@ def trouver_ciqual(nom, ciqual):
     if not q:
         return None
     qs = set(q)
+    if qs & AROMATES and len(qs - AROMATES) <= 1:
+        return "aromate"
     # 1. Aliment courant dont tous les mots sont dans le nom (le plus précis gagne)
-    refs = [(len(k), a) for k, a in ciqual["refs"] if k <= qs]
+    #    (et seulement si le nom Ciqual couvre aussi les autres mots : « lait de coco » n'est pas « lait »)
+    refs = [(len(k), a) for k, a in ciqual["refs"] if k <= qs and not (qs - ETATS - k - set(mots(a[1])))]
     if refs:
         return max(refs, key=lambda x: x[0])[1]
-    # 2. Recherche par mots dans toute la table : le premier mot doit y être
+    # 2. Recherche par mots dans toute la table : au moins un mot en commun ;
+    #    on préfère un aliment dont le nom commence par un mot cherché (« blanc de poireau » -> Poireau)
     cru = not (qs & {"cuit", "cuite", "cuits", "cuites"})
     meilleur, score_min = None, None
     for a, w in ciqual["aliments"]:
-        if q[0] not in w:
-            continue
         ws = set(w)
+        if not (ws & (qs - ETATS)):
+            continue
         manquants = len([m for m in q if m not in ws and m not in ETATS])
         particuliers = len((ws & PARTICULIERS) - qs)
         etat = 0 if (cru and ws & {"cru", "crue"}) or (not cru and ws & {"cuit", "cuite"}) else 1
-        score = (manquants, particuliers, 0 if w[0] == q[0] else 1, etat, len(w))
+        score = (manquants, particuliers, 0 if w[0] in qs else 1, 0 if w[0] == q[0] else 1, etat, len(w))
         if score_min is None or score < score_min:
             meilleur, score_min = a, score
     # Trop de mots non retrouvés : on préfère ne rien proposer
@@ -282,6 +295,9 @@ def estimer(extraction, ciqual):
             lignes.append({"nom": ing["nom"], "g": None, "ciqual": None})
             continue
         a = trouver_ciqual(ing["nom"], ciqual)
+        if a == "aromate":
+            lignes.append({"nom": ing["nom"], "g": round(g), "ciqual": None, "nom_ciqual": "aromate (négligé)"})
+            continue
         total_g += g
         lignes.append({"nom": ing["nom"], "g": round(g), "ciqual": a[0] if a else None, "nom_ciqual": a[1] if a else None})
         if a:
@@ -290,7 +306,7 @@ def estimer(extraction, ciqual):
                 tot[k] += (a[i] or 0) * g / 100
     sans_quantite = sum(1 for l in lignes if l["g"] is None)
     if total_g < 100 or connu_g / total_g < 0.85 or sans_quantite > max(1, len(lignes) // 4):
-        return {"statut": "incomplet", "ingredients": lignes}
+        return {"statut": "incomplet", "ingredients": lignes, "portions": extraction.get("portions")}
     # Valeurs ramenées à la masse reconnue (les ingrédients non reconnus pèsent moins de 15 %)
     cent = {k: round(v / connu_g * 100, 1) for k, v in tot.items()}
     portions = extraction.get("portions")
@@ -299,6 +315,17 @@ def estimer(extraction, ciqual):
 
 
 # ---------- Programme ----------
+
+def recalculer(cache, ciqual):
+    """Refait le calcul des estimations déjà extraites (sans rappeler Gemini), avec la correspondance Ciqual actuelle."""
+    for k, x in list(cache["videos"].items()):
+        if x.get("statut") in ("ok", "incomplet") and x.get("ingredients"):
+            extraction = {"liste_trouvee": True, "portions": x.get("portions"),
+                          "ingredients": [{"nom": i["nom"], "grammes": i.get("g")} for i in x["ingredients"]]}
+            nouveau = estimer(extraction, ciqual)
+            nouveau.update({c: x[c] for c in ("modele", "date") if c in x})
+            cache["videos"][k] = nouveau
+
 
 def main():
     cle_yt = os.environ.get("YOUTUBE_API_KEY")
@@ -362,6 +389,7 @@ def main():
         print("Pas de GEMINI_API_KEY : pas d'estimation nutritionnelle cette fois.")
     else:
         ciqual = charger_ciqual()
+        recalculer(cache, ciqual)
         faits = 0
         for e in resultat["ingredients"].values():
             for v in e["videos"]:
