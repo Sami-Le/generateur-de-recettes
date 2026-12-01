@@ -137,7 +137,7 @@
   ],
   "pancakes_banane_avoine": [
    {
-    "texte": "Pancakes banane, avoine et œuf. Ingrédients : 50 grammes de flocons d'avoine, 100 grammes de banane, 55 grammes de œuf entier, 50 grammes de fromage blanc 0 %. Dis « suivant » quand tu es prêt.",
+    "texte": "Pancakes banane, avoine et œuf. Ingrédients : 50 grammes de flocons d'avoine, 100 grammes de banane, 55 grammes d'œuf entier, 50 grammes de fromage blanc 0 %. Dis « suivant » quand tu es prêt.",
     "fichier": "audio/pancakes_banane_avoine/0.mp3"
    },
    {
@@ -177,7 +177,7 @@
   ],
   "omelette_fromage_poivron": [
    {
-    "texte": "Omelette au fromage et au poivron. Ingrédients : 165 grammes de œuf entier, 20 grammes de fromage râpé, 50 grammes de poivron, 3 grammes d'huile d'olive. Dis « suivant » quand tu es prêt.",
+    "texte": "Omelette au fromage et au poivron. Ingrédients : 165 grammes d'œuf entier, 20 grammes de fromage râpé, 50 grammes de poivron, 3 grammes d'huile d'olive. Dis « suivant » quand tu es prêt.",
     "fichier": "audio/omelette_fromage_poivron/0.mp3"
    },
    {
@@ -249,6 +249,498 @@
    {
     "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
     "fichier": "audio/pois_chiches_rotis/3.mp3"
+   }
+  ],
+  "poulet_curry_petits_pois": [
+   {
+    "texte": "Poulet au curry, riz et petits pois. Ingrédients : 300 grammes de blanc de poulet cru, 140 grammes de riz cru, 150 grammes de petits pois surgelés, 100 grammes d'oignon, 6 grammes de curry en poudre, 10 grammes d'huile d'olive, 100 grammes de fromage blanc 0 %. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/poulet_curry_petits_pois/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Faire cuire le riz dans une casserole d'eau bouillante, selon le temps indiqué sur le paquet.",
+    "fichier": "audio/poulet_curry_petits_pois/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Couper le poulet en dés et émincer l'oignon.",
+    "fichier": "audio/poulet_curry_petits_pois/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Faire revenir l'oignon dans l'huile pendant 3 minutes, puis ajouter le poulet et le faire dorer 5 minutes.",
+    "fichier": "audio/poulet_curry_petits_pois/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Ajouter le curry et les petits pois, couvrir et laisser cuire 8 minutes à feu moyen.",
+    "fichier": "audio/poulet_curry_petits_pois/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Hors du feu, ajouter le fromage blanc, mélanger et servir avec le riz.",
+    "fichier": "audio/poulet_curry_petits_pois/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/poulet_curry_petits_pois/6.mp3"
+   }
+  ],
+  "chili_sin_carne": [
+   {
+    "texte": "Chili sin carne. Ingrédients : 400 grammes de haricots rouges en conserve, égouttés, 150 grammes de maïs doux en conserve, égoutté, 400 grammes de tomate, 150 grammes de poivron, 100 grammes d'oignon, 5 grammes d'ail, 10 grammes d'huile d'olive, 240 grammes de riz cru. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/chili_sin_carne/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Faire cuire le riz dans une casserole d'eau bouillante, selon le temps indiqué sur le paquet.",
+    "fichier": "audio/chili_sin_carne/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Émincer l'oignon et l'ail, couper le poivron et les tomates en dés.",
+    "fichier": "audio/chili_sin_carne/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Faire revenir l'oignon, l'ail et le poivron dans l'huile pendant 5 minutes.",
+    "fichier": "audio/chili_sin_carne/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Ajouter les tomates, les haricots rouges rincés et le maïs, puis épicer avec du cumin et du paprika.",
+    "fichier": "audio/chili_sin_carne/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Laisser mijoter 20 minutes à feu doux et servir avec le riz.",
+    "fichier": "audio/chili_sin_carne/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/chili_sin_carne/6.mp3"
+   }
+  ],
+  "salade_lentilles_oeuf": [
+   {
+    "texte": "Salade de lentilles, œuf dur et tomate. Ingrédients : 120 grammes de lentilles vertes sèches, 120 grammes d'œuf entier, 200 grammes de tomate, 30 grammes d'oignon, 15 grammes d'huile d'olive, 15 grammes de jus de citron. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/salade_lentilles_oeuf/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Rincer les lentilles et les cuire 20 minutes dans une grande casserole d'eau, puis les égoutter.",
+    "fichier": "audio/salade_lentilles_oeuf/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Pendant ce temps, cuire les œufs 10 minutes dans l'eau bouillante, puis les écaler.",
+    "fichier": "audio/salade_lentilles_oeuf/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Couper les tomates en dés et émincer finement l'oignon.",
+    "fichier": "audio/salade_lentilles_oeuf/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Mélanger les lentilles tièdes avec l'huile, le jus de citron, l'oignon et les tomates.",
+    "fichier": "audio/salade_lentilles_oeuf/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Ajouter les œufs coupés en quartiers, saler, poivrer et servir.",
+    "fichier": "audio/salade_lentilles_oeuf/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/salade_lentilles_oeuf/6.mp3"
+   }
+  ],
+  "bowl_quinoa_pois_chiches": [
+   {
+    "texte": "Bowl quinoa, pois chiches et légumes rôtis. Ingrédients : 300 grammes de quinoa cuit, 240 grammes de pois chiches cuits égouttés, 200 grammes de courgette, 150 grammes de poivron, 15 grammes d'huile d'olive, 20 grammes de purée de sésame (tahin), 20 grammes de jus de citron. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Préchauffer le four à 200 degrés.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Couper la courgette et le poivron en morceaux, les mélanger avec les pois chiches égouttés et l'huile.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Enfourner 25 minutes en remuant à mi-cuisson.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Mélanger la purée de sésame avec le jus de citron et un peu d'eau pour faire une sauce.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Répartir le quinoa dans deux bols, ajouter les légumes rôtis et napper de sauce.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/bowl_quinoa_pois_chiches/6.mp3"
+   }
+  ],
+  "cabillaud_pommes_de_terre": [
+   {
+    "texte": "Cabillaud, pommes de terre et haricots verts. Ingrédients : 300 grammes de cabillaud cru, 400 grammes de pomme de terre, 300 grammes de haricots verts surgelés, 10 grammes d'huile d'olive, 20 grammes de jus de citron. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/cabillaud_pommes_de_terre/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 4. Éplucher les pommes de terre, les couper en morceaux et les cuire 20 minutes à l'eau ou à la vapeur.",
+    "fichier": "audio/cabillaud_pommes_de_terre/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 4. Cuire les haricots verts 10 minutes dans l'eau bouillante.",
+    "fichier": "audio/cabillaud_pommes_de_terre/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 4. Faire cuire le cabillaud 4 minutes de chaque côté dans une poêle avec l'huile.",
+    "fichier": "audio/cabillaud_pommes_de_terre/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 4. Arroser le poisson de jus de citron, saler, poivrer et servir avec les légumes.",
+    "fichier": "audio/cabillaud_pommes_de_terre/4.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/cabillaud_pommes_de_terre/5.mp3"
+   }
+  ],
+  "wok_dinde_legumes": [
+   {
+    "texte": "Wok de dinde aux légumes et nouilles. Ingrédients : 300 grammes d'escalope de dinde crue, 120 grammes de nouilles aux œufs sèches, 150 grammes de carotte, 150 grammes de poivron, 30 grammes de sauce soja, 5 grammes d'ail, 10 grammes d'huile d'olive. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/wok_dinde_legumes/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Cuire les nouilles dans l'eau bouillante selon le paquet, puis les égoutter.",
+    "fichier": "audio/wok_dinde_legumes/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Couper la dinde en lanières, la carotte et le poivron en fines bandes.",
+    "fichier": "audio/wok_dinde_legumes/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Faire sauter la dinde et l'ail dans l'huile à feu vif pendant 5 minutes.",
+    "fichier": "audio/wok_dinde_legumes/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Ajouter les légumes et faire sauter encore 5 minutes en remuant.",
+    "fichier": "audio/wok_dinde_legumes/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Ajouter les nouilles et la sauce soja, mélanger 2 minutes et servir.",
+    "fichier": "audio/wok_dinde_legumes/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/wok_dinde_legumes/6.mp3"
+   }
+  ],
+  "tortilla_pommes_de_terre": [
+   {
+    "texte": "Tortilla de pommes de terre. Ingrédients : 500 grammes de pomme de terre, 360 grammes d'œuf entier, 150 grammes d'oignon, 30 grammes d'huile d'olive. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/tortilla_pommes_de_terre/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Éplucher les pommes de terre et les couper en fines tranches, émincer l'oignon.",
+    "fichier": "audio/tortilla_pommes_de_terre/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Faire cuire les pommes de terre et l'oignon dans l'huile à feu moyen pendant 20 minutes, en remuant.",
+    "fichier": "audio/tortilla_pommes_de_terre/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Battre les œufs, saler, poivrer et ajouter les pommes de terre.",
+    "fichier": "audio/tortilla_pommes_de_terre/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Verser dans la poêle et cuire 5 minutes à feu doux.",
+    "fichier": "audio/tortilla_pommes_de_terre/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Retourner la tortilla à l'aide d'une assiette et cuire encore 5 minutes.",
+    "fichier": "audio/tortilla_pommes_de_terre/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/tortilla_pommes_de_terre/6.mp3"
+   }
+  ],
+  "gratin_pates_jambon_brocoli": [
+   {
+    "texte": "Gratin de pâtes au jambon et brocoli. Ingrédients : 240 grammes de pâtes complètes crues, 150 grammes de jambon blanc découenné dégraissé, 300 grammes de brocoli, 300 grammes de lait demi-écrémé, 20 grammes de farine de blé, 60 grammes de fromage râpé. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Préchauffer le four à 200 degrés.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Cuire les pâtes et le brocoli 8 minutes ensemble dans l'eau bouillante, puis égoutter.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Délayer la farine dans le lait froid et chauffer en remuant jusqu'à ce que la sauce épaississe.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Mélanger les pâtes, le brocoli, le jambon coupé en dés et la sauce dans un plat.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Parsemer de fromage râpé et gratiner 15 minutes au four.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/gratin_pates_jambon_brocoli/6.mp3"
+   }
+  ],
+  "houmous_carottes": [
+   {
+    "texte": "Houmous maison et bâtonnets de carotte. Ingrédients : 400 grammes de pois chiches cuits égouttés, 40 grammes de purée de sésame (tahin), 40 grammes de jus de citron, 20 grammes d'huile d'olive, 5 grammes d'ail, 400 grammes de carotte. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/houmous_carottes/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 4. Égoutter et rincer les pois chiches.",
+    "fichier": "audio/houmous_carottes/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 4. Mixer les pois chiches avec la purée de sésame, le jus de citron, l'ail, l'huile et un peu d'eau.",
+    "fichier": "audio/houmous_carottes/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 4. Goûter, saler et ajouter de l'eau si l'houmous est trop épais.",
+    "fichier": "audio/houmous_carottes/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 4. Couper les carottes en bâtonnets et les servir avec l'houmous.",
+    "fichier": "audio/houmous_carottes/4.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/houmous_carottes/5.mp3"
+   }
+  ],
+  "wrap_poulet_crudites": [
+   {
+    "texte": "Wrap au poulet et crudités. Ingrédients : 60 grammes de tortilla de blé, 100 grammes de blanc de poulet cru, 30 grammes de fromage frais allégé à tartiner, 30 grammes de laitue, 60 grammes de tomate. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/wrap_poulet_crudites/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 4. Couper le poulet en lanières et le faire cuire 6 minutes à la poêle.",
+    "fichier": "audio/wrap_poulet_crudites/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 4. Étaler le fromage frais sur la tortilla.",
+    "fichier": "audio/wrap_poulet_crudites/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 4. Ajouter la laitue, la tomate en rondelles et le poulet.",
+    "fichier": "audio/wrap_poulet_crudites/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 4. Rouler bien serré et couper en deux.",
+    "fichier": "audio/wrap_poulet_crudites/4.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/wrap_poulet_crudites/5.mp3"
+   }
+  ],
+  "toast_saumon_fromage_frais": [
+   {
+    "texte": "Toast au fromage frais, saumon fumé et concombre. Ingrédients : 60 grammes de pain complet, 30 grammes de fromage frais allégé à tartiner, 50 grammes de saumon fumé, 50 grammes de concombre. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/toast_saumon_fromage_frais/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 3. Faire griller les tranches de pain.",
+    "fichier": "audio/toast_saumon_fromage_frais/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 3. Les tartiner de fromage frais.",
+    "fichier": "audio/toast_saumon_fromage_frais/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 3. Ajouter le concombre en fines rondelles et le saumon fumé, poivrer et servir.",
+    "fichier": "audio/toast_saumon_fromage_frais/3.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/toast_saumon_fromage_frais/4.mp3"
+   }
+  ],
+  "muffins_oeufs_epinards": [
+   {
+    "texte": "Muffins salés aux œufs et épinards. Ingrédients : 300 grammes d'œuf entier, 100 grammes d'épinards frais, 80 grammes de poivron, 40 grammes de fromage râpé, 50 grammes de lait demi-écrémé. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/muffins_oeufs_epinards/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Préchauffer le four à 180 degrés.",
+    "fichier": "audio/muffins_oeufs_epinards/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Battre les œufs avec le lait, saler et poivrer.",
+    "fichier": "audio/muffins_oeufs_epinards/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Hacher les épinards et couper le poivron en petits dés.",
+    "fichier": "audio/muffins_oeufs_epinards/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Répartir les légumes et le fromage dans six moules à muffins, puis verser les œufs battus.",
+    "fichier": "audio/muffins_oeufs_epinards/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Cuire 20 minutes, jusqu'à ce que les muffins soient gonflés et dorés.",
+    "fichier": "audio/muffins_oeufs_epinards/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/muffins_oeufs_epinards/6.mp3"
+   }
+  ],
+  "overnight_oats_pomme": [
+   {
+    "texte": "Overnight oats pomme et cannelle. Ingrédients : 50 grammes de flocons d'avoine, 150 grammes de lait demi-écrémé, 60 grammes de yaourt à la grecque nature, 100 grammes de pomme, 2 grammes de cannelle en poudre. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/overnight_oats_pomme/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 4. Mélanger les flocons d'avoine, le lait, le yaourt et la cannelle dans un bocal.",
+    "fichier": "audio/overnight_oats_pomme/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 4. Râper la pomme et l'ajouter au mélange.",
+    "fichier": "audio/overnight_oats_pomme/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 4. Fermer le bocal et laisser au réfrigérateur toute la nuit.",
+    "fichier": "audio/overnight_oats_pomme/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 4. Le lendemain, mélanger et déguster froid.",
+    "fichier": "audio/overnight_oats_pomme/4.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/overnight_oats_pomme/5.mp3"
+   }
+  ],
+  "yaourt_grec_kiwi_noix": [
+   {
+    "texte": "Yaourt grec, kiwi et noix. Ingrédients : 150 grammes de yaourt à la grecque nature, 100 grammes de kiwi, 15 grammes de cerneaux de noix, 5 grammes de miel. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/yaourt_grec_kiwi_noix/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 3. Éplucher le kiwi et le couper en dés.",
+    "fichier": "audio/yaourt_grec_kiwi_noix/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 3. Verser le yaourt dans un bol et ajouter le kiwi.",
+    "fichier": "audio/yaourt_grec_kiwi_noix/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 3. Concasser les noix, les parsemer sur le dessus et ajouter un filet de miel.",
+    "fichier": "audio/yaourt_grec_kiwi_noix/3.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/yaourt_grec_kiwi_noix/4.mp3"
+   }
+  ],
+  "pomme_four_fromage_blanc": [
+   {
+    "texte": "Pomme au four, cannelle et fromage blanc. Ingrédients : 300 grammes de pomme, 3 grammes de cannelle en poudre, 200 grammes de fromage blanc 0 %, 20 grammes de cerneaux de noix. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/pomme_four_fromage_blanc/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 4. Préchauffer le four à 180 degrés.",
+    "fichier": "audio/pomme_four_fromage_blanc/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 4. Couper les pommes en quartiers, retirer le cœur et les saupoudrer de cannelle.",
+    "fichier": "audio/pomme_four_fromage_blanc/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 4. Cuire 25 minutes, jusqu'à ce que les pommes soient fondantes.",
+    "fichier": "audio/pomme_four_fromage_blanc/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 4. Servir les pommes tièdes sur le fromage blanc, avec les noix concassées.",
+    "fichier": "audio/pomme_four_fromage_blanc/4.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/pomme_four_fromage_blanc/5.mp3"
+   }
+  ],
+  "smoothie_banane_epinards": [
+   {
+    "texte": "Smoothie banane, épinards et beurre de cacahuète. Ingrédients : 120 grammes de banane, 30 grammes d'épinards frais, 250 grammes de lait demi-écrémé, 15 grammes de beurre de cacahuète. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/smoothie_banane_epinards/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 3. Éplucher la banane et la couper en morceaux.",
+    "fichier": "audio/smoothie_banane_epinards/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 3. Mettre tous les ingrédients dans un mixeur.",
+    "fichier": "audio/smoothie_banane_epinards/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 3. Mixer jusqu'à obtenir une boisson bien lisse et servir aussitôt.",
+    "fichier": "audio/smoothie_banane_epinards/3.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/smoothie_banane_epinards/4.mp3"
+   }
+  ],
+  "clafoutis_pommes_leger": [
+   {
+    "texte": "Clafoutis léger aux pommes. Ingrédients : 500 grammes de pomme, 180 grammes d'œuf entier, 300 grammes de lait demi-écrémé, 70 grammes de farine de blé, 40 grammes de sucre, 2 grammes de cannelle en poudre. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/clafoutis_pommes_leger/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 5. Préchauffer le four à 180 degrés.",
+    "fichier": "audio/clafoutis_pommes_leger/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 5. Éplucher les pommes et les couper en fines lamelles, les disposer dans un plat.",
+    "fichier": "audio/clafoutis_pommes_leger/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 5. Battre les œufs avec le sucre, ajouter la farine puis le lait et la cannelle.",
+    "fichier": "audio/clafoutis_pommes_leger/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 5. Verser la pâte sur les pommes.",
+    "fichier": "audio/clafoutis_pommes_leger/4.mp3"
+   },
+   {
+    "texte": "Étape 5 sur 5. Cuire 35 minutes, jusqu'à ce que le clafoutis soit doré, et laisser tiédir.",
+    "fichier": "audio/clafoutis_pommes_leger/5.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/clafoutis_pommes_leger/6.mp3"
+   }
+  ],
+  "energy_balls_cacao": [
+   {
+    "texte": "Energy balls avoine, cacao et dattes. Ingrédients : 100 grammes de flocons d'avoine, 120 grammes de dattes sèches dénoyautées, 50 grammes de beurre de cacahuète, 15 grammes de cacao en poudre non sucré. Dis « suivant » quand tu es prêt.",
+    "fichier": "audio/energy_balls_cacao/0.mp3"
+   },
+   {
+    "texte": "Étape 1 sur 4. Mixer les dattes jusqu'à obtenir une pâte.",
+    "fichier": "audio/energy_balls_cacao/1.mp3"
+   },
+   {
+    "texte": "Étape 2 sur 4. Ajouter les flocons d'avoine, le beurre de cacahuète et le cacao, puis mixer à nouveau.",
+    "fichier": "audio/energy_balls_cacao/2.mp3"
+   },
+   {
+    "texte": "Étape 3 sur 4. Former douze petites boules avec les mains.",
+    "fichier": "audio/energy_balls_cacao/3.mp3"
+   },
+   {
+    "texte": "Étape 4 sur 4. Placer 30 minutes au réfrigérateur avant de déguster.",
+    "fichier": "audio/energy_balls_cacao/4.mp3"
+   },
+   {
+    "texte": "C'est prêt. Bon appétit ! Tu peux ajouter une portion à ton journal.",
+    "fichier": "audio/energy_balls_cacao/5.mp3"
    }
   ]
  }
