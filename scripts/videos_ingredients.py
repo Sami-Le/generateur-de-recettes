@@ -213,18 +213,31 @@ def raison(e):
 FORMAT_GEMINI = ["nouveau"]   # passe à « ancien » si l'API refuse responseFormat
 
 
+# Modèles essayés dans l'ordre : si le premier est surchargé (503) ou inconnu (404), on passe au suivant
+MODELES_SECOURS = ["gemini-3.6-flash", "gemini-3.5-flash-lite"]
+MODELE_ACTIF = []
+
+
 def appel_gemini(cle, modele, corps):
-    """Appel avec 3 nouvelles tentatives si Gemini est surchargé (503, 500)."""
-    for essai in range(4):
-        try:
-            return appel_json(GEMINI.format(modele=modele), corps, {"x-goog-api-key": cle}, delai=90)
-        except urllib.error.HTTPError as e:
-            if e.code in (500, 503) and essai < 3:
-                attente = 15 * (essai + 1)
-                print(f"Gemini surchargé ({e.code}), nouvel essai dans {attente} s")
-                time.sleep(attente)
-                continue
-            raise
+    """Appel avec 2 nouvelles tentatives par modèle si Gemini est surchargé, puis modèle de secours."""
+    if not MODELE_ACTIF:
+        MODELE_ACTIF.extend([modele] + [m for m in MODELES_SECOURS if m != modele])
+    while True:
+        m = MODELE_ACTIF[0]
+        for essai in range(3):
+            try:
+                return appel_json(GEMINI.format(modele=m), corps, {"x-goog-api-key": cle}, delai=90), m
+            except urllib.error.HTTPError as e:
+                if e.code in (500, 503) and essai < 2:
+                    attente = 15 * (essai + 1)
+                    print(f"Gemini {m} surchargé ({e.code}), nouvel essai dans {attente} s")
+                    time.sleep(attente)
+                    continue
+                if e.code in (404, 500, 503) and len(MODELE_ACTIF) > 1:
+                    print(f"Gemini {m} indisponible ({e.code}) : passage à {MODELE_ACTIF[1]}")
+                    MODELE_ACTIF.pop(0)
+                    break
+                raise
 
 
 def extraire_gemini(cle, modele, description):
@@ -233,17 +246,17 @@ def extraire_gemini(cle, modele, description):
     ancien = {"responseMimeType": "application/json", "responseJsonSchema": SCHEMA, "temperature": 0}
     if FORMAT_GEMINI[0] == "nouveau":
         try:
-            rep = appel_gemini(cle, modele, {**texte_demande, "generationConfig": nouveau})
+            rep, modele = appel_gemini(cle, modele, {**texte_demande, "generationConfig": nouveau})
         except urllib.error.HTTPError as e:
             if e.code != 400:
                 raise
             print("Format responseFormat refusé, passage à l'ancien format :", raison(e))
             FORMAT_GEMINI[0] = "ancien"
     if FORMAT_GEMINI[0] == "ancien":
-        rep = appel_gemini(cle, modele, {**texte_demande, "generationConfig": ancien})
+        rep, modele = appel_gemini(cle, modele, {**texte_demande, "generationConfig": ancien})
     texte = "".join(p.get("text", "") for p in rep["candidates"][0]["content"]["parts"])
     texte = re.sub(r"^```(json)?|```$", "", texte.strip()).strip()
-    return json.loads(texte)
+    return json.loads(texte), modele
 
 
 def estimer(extraction, ciqual):
@@ -349,14 +362,14 @@ def main():
                     cache["videos"][v["id"]] = {"statut": "sans_quantites"}
                     continue
                 try:
-                    extraction = extraire_gemini(cle_gemini, modele, desc)
+                    extraction, _ = extraire_gemini(cle_gemini, modele, desc)
                     est = estimer(extraction, ciqual)
                 except urllib.error.HTTPError as err:
                     print("Gemini : erreur HTTP", err.code, "- arrêt des estimations pour cette fois :", raison(err))
                     break
                 except (KeyError, ValueError, json.JSONDecodeError) as err:
                     est = {"statut": "erreur", "detail": str(err)[:120]}
-                est.update({"modele": modele, "date": datetime.date.today().isoformat()})
+                est.update({"modele": MODELE_ACTIF[0] if MODELE_ACTIF else modele, "date": datetime.date.today().isoformat()})
                 cache["videos"][v["id"]] = est
                 faits += 1
                 print("estimation", est["statut"], ":", v["titre"][:60])
