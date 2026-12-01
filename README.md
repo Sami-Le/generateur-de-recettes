@@ -20,6 +20,8 @@ Projet réalisé dans le cadre du cours de programmation Web (Master Numérique,
 | `index9.html` | Version 10 : scan du code-barres avec la caméra |
 | `index10.html` | Version 11 : carte des envies pour choisir une recette |
 | `index11.html` | Version 12 : un seul onglet Recettes avec filtres, images et vidéos |
+| `index12.html` | Version 13 : vidéos de recettes par ingrédient, liens YouTube / TikTok / Marmiton, estimations nutritionnelles |
+| `videos.json`, `estimations.json` | V13 : vidéos par ingrédient et estimations, mis à jour chaque jour par `.github/workflows/videos-ingredients.yml` |
 | `audio/` | Voix des recettes en MP3, générée par `scripts/generer_audio.py` (automatiquement par GitHub Actions, `.github/workflows/voix.yml`) |
 | `aliments.json` | Table Ciqual 2025 convertie (aliments génériques, valeurs pour 100 g) |
 | `recettes.json` | Données de la V4 : tableau d'ingrédients et recettes |
@@ -58,7 +60,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | V11 | Carte des envies (carte conceptuelle + envies) pour choisir une recette (livrée) |
 | Ciqual | Valeurs nutritionnelles des ingrédients de `recettes.json` vérifiées et alignées sur la table Ciqual 2025 (livré) |
 | V12 | Un seul onglet Recettes : filtres riche en protéines, faible en sucres, végétarien, rapide ; images et vidéos YouTube (workflow GitHub) ; TheMealDB en complément (livrée) |
-| Suite | Plus de recettes françaises, FatSecret via un serveur relais |
+| V13 | Vidéos de recettes en français par ingrédient (YouTube, mises à jour chaque jour), liens YouTube / TikTok / Marmiton, estimation automatique des valeurs nutritionnelles à partir de la description des vidéos (Gemini + Ciqual) |
+| Suite | FatSecret via un serveur relais |
 | Piste | Veille automatique de recettes populaires (tâche planifiée qui met à jour un fichier JSON après relecture humaine) |
 
 ## Choix techniques
@@ -72,6 +75,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | Recettes en anglais | API TheMealDB (V1 à V3), API Spoonacular (V4) |
 | Données utilisateur | localStorage |
 | Voix (V8) | Web Speech API du navigateur : synthèse et reconnaissance vocales |
+| Vidéos par ingrédient (V13) | YouTube Data API, appelée chaque jour par un workflow GitHub (clé dans les secrets) |
+| Estimations nutritionnelles (V13) | API Gemini (lecture des ingrédients dans la description) + table Ciqual pour le calcul |
 | Voix identique partout (V9) | Piper (voix choisie au lancement, par défaut fr_FR-siwis-medium, CC BY 4.0), fichiers MP3 générés par GitHub Actions ou en local |
 | Données tabulaires | Grist (vue personnalisée) |
 

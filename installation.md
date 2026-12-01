@@ -100,6 +100,20 @@ Le script `scripts/trouver_videos.py` cherche une vidéo pour chaque recette de 
 
 Coût : environ 100 unités de quota par recette, sur 10 000 par jour.
 
+### 5 bis. Vidéos par ingrédient et estimations (V13)
+
+Le workflow **Vidéos par ingrédient** (`.github/workflows/videos-ingredients.yml`) tourne tout seul chaque jour vers 10 h (heure de Paris) et peut être lancé à la main : **Actions → Vidéos par ingrédient → Run workflow**. Il utilise la même clé `YOUTUBE_API_KEY` que ci-dessus et écrit `videos.json` et `estimations.json`.
+
+Pour les estimations nutritionnelles (facultatif) :
+
+1. Créer une clé sur [Google AI Studio](https://aistudio.google.com/) (menu **Get API key → Create API key**). Vérifier le niveau d'utilisation : le niveau gratuit a des quotas réduits et des conditions particulières dans l'Union européenne.
+2. Sur GitHub : **Settings → Secrets and variables → Actions → New repository secret**, nom `GEMINI_API_KEY`, valeur : la clé.
+3. Relancer le workflow. Sans cette clé, les vidéos sont quand même mises à jour, sans estimation.
+
+En local : `YOUTUBE_API_KEY=... GEMINI_API_KEY=... python scripts/videos_ingredients.py` (variables d'environnement, jamais dans le code).
+
+Les trois workflows qui écrivent dans le dépôt (voix, vidéos des recettes, vidéos par ingrédient) partagent le groupe `ecriture-depot` : ils passent l'un après l'autre et récupèrent la dernière version du dépôt avant d'enregistrer.
+
 ### 6. Mettre à jour la table Ciqual (`aliments.json`)
 
 Quand l'ANSES publie une nouvelle version de la table :

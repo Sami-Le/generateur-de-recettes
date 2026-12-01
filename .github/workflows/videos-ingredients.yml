@@ -1,0 +1,63 @@
+# Moteur « Vidéos de recettes » : chaque jour, cherche 10 vidéos YouTube en français par ingrédient
+# courant (videos.json) et, si la clé Gemini existe, estime leurs valeurs nutritionnelles (estimations.json).
+# Clés rangées dans les secrets du dépôt (Settings → Secrets and variables → Actions) :
+#   YOUTUBE_API_KEY (obligatoire)   GEMINI_API_KEY (facultatif)
+# Elles n'apparaissent jamais dans le code.
+name: Vidéos par ingrédient
+
+on:
+  schedule:
+    # Tous les jours à 9 h 17 UTC (10 h 17 à Paris en hiver), après la remise à zéro des quotas
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      max_estimations:
+        description: "Nombre maximum de vidéos analysées par Gemini pendant cette exécution."
+        required: false
+        default: "60"
+
+# Un seul workflow à la fois écrit dans le dépôt (voix, vidéos…) : les autres attendent leur tour
+concurrency:
+  group: ecriture-depot
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # pour enregistrer videos.json et estimations.json
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Chercher les vidéos et estimer les valeurs
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_ESTIMATIONS: ${{ inputs.max_estimations }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::error::Secret YOUTUBE_API_KEY absent : ajoute-le dans Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          python scripts/videos_ingredients.py
+
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json estimations.json
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+          else
+            git commit -m "Vidéos par ingrédient (YouTube) et estimations"
+            # Récupère ce qu'un autre workflow aurait enregistré entre-temps, puis envoie
+            git pull --rebase origin main
+            git push
+          fi

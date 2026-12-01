@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index11.html"]
+        H["index0.html à index12.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -58,6 +58,11 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index9.html` | V10 : V9 + scan du code-barres par la caméra |
 | `index10.html` | V11 : V10 + carte des envies (onglet Cuisiner) |
 | `index11.html` | V12 : un seul onglet Recettes (filtres, images, vidéos), sans lien vers `index3.html` ; TheMealDB en section « Plus d'idées » |
+| `index12.html` | V13 : V12 + vidéos de recettes par ingrédient (`videos.json`, `estimations.json`), liens YouTube / TikTok / Marmiton |
+| `videos.json` | V13 : ingrédient → 10 vidéos YouTube (identifiant, titre, chaîne, miniature, date), régénéré chaque jour |
+| `estimations.json` | V13 : identifiant de vidéo → estimation nutritionnelle (statut, ingrédients lus, valeurs par portion ou pour 100 g) ; sert aussi de cache |
+| `scripts/videos_ingredients.py` | V13 : recherche des vidéos par ingrédient et estimation avec Gemini + Ciqual |
+| `.github/workflows/videos-ingredients.yml` | V13 : lance `videos_ingredients.py` chaque jour (et à la demande) avec les secrets `YOUTUBE_API_KEY` et `GEMINI_API_KEY` |
 | `recettes.json` | Ingrédients (valeurs pour 100 g) et recettes de la V4 |
 | `aliments.json` | Table Ciqual 2025 convertie : environ 3 300 aliments génériques (valeurs pour 100 g) |
 | `grist-widget.html` | Vue personnalisée Grist chargée par URL (test du cours) |
@@ -338,6 +343,29 @@ flowchart TD
 - **Vidéos et images** : champs `video` (identifiant YouTube), `video_titre`, `video_chaine` et `image` (miniature) de chaque recette, remplis par `scripts/trouver_videos.py`. Le lecteur (`youtube-nocookie.com`) n'est chargé qu'à l'ouverture de « Voir la vidéo ».
 - **TheMealDB** reste disponible dans une section repliable « Plus d'idées » (mêmes fonctions qu'avant).
 
+### Vidéos de recettes par ingrédient (V13)
+
+```mermaid
+flowchart TD
+    W["Workflow quotidien<br/>videos-ingredients.yml"] --> Y["YouTube Data API<br/>search.list : « recette + ingrédient »<br/>fr, FR, intégrable"]
+    Y --> T["Tri : l'ingrédient dans le titre,<br/>pas de « défi », « pendant 7 jours »…"]
+    T --> D["videos.list : description et langue<br/>(vidéos non françaises écartées)"]
+    D --> V["videos.json<br/>10 vidéos par ingrédient"]
+    D --> Q{"Quantités dans<br/>la description ?"}
+    Q -->|"non"| S["sans_quantites<br/>(pas d'appel Gemini)"]
+    Q -->|"oui"| G["Gemini : liste d'ingrédients<br/>en grammes + portions (JSON)"]
+    G --> C["Correspondance avec Ciqual<br/>trouver_ciqual()"]
+    C --> E["estimations.json<br/>affiché seulement si statut = ok"]
+    V --> P["index12.html :<br/>puces, recherche, grille,<br/>lecteur youtube-nocookie"]
+    E --> P
+```
+
+- **Quota YouTube** : 50 recherches × 100 unités + quelques unités pour `videos.list` ≈ 5 000 unités par jour sur 10 000. Si le quota est dépassé, la recherche s'arrête et `videos.json` garde le contenu de la veille ; rien n'est facturé.
+- **Gemini** : appel REST `models/<modèle>:generateContent` avec l'en-tête `x-goog-api-key` et une sortie JSON imposée par un schéma (`portions`, `ingredients[{nom, grammes}]`, `liste_trouvee`). Modèle par défaut `gemini-3.8-flash` (variable `GEMINI_MODELE` pour en changer). Au plus `MAX_ESTIMATIONS` vidéos (60 par défaut) par exécution, 4 s entre deux appels ; chaque vidéo n'est analysée qu'une fois (cache dans `estimations.json`).
+- **Calcul** : chaque ingrédient est rapproché d'un aliment Ciqual (aliments courants de `recettes.json` et liste `COURANTS` d'abord, puis recherche par mots) ; l'estimation n'est gardée (`statut: ok`) que si au moins 85 % de la masse est reconnue. Sinon : `incomplet`, `sans_liste` ou `erreur`, non affichés.
+- **Page** : `chargerVideos()` (après `recettes.json`), `ingredientsCherches(q)` (mots sans accents ni pluriel, l'ingrédient le plus précis l'emporte : « pomme de terre » → Pommes de terre, pas Pomme), `rendreVideos()`, `carteVideo(v)`, `lienRecherche(terme)`. La section reste cachée si `videos.json` n'existe pas. Le lecteur n'est chargé qu'au clic.
+- **Recherche** : depuis la V13, `sansAccent()` transforme aussi « œ » en « oe » et la recherche de recettes ignore le pluriel simple (« tomates » trouve « tomate »).
+
 ### Carte des envies (V11)
 
 Chaque recette de `recettes.json` reçoit une position sur une carte carrée de 0 à 1, calculée à partir de sa nutrition par portion (`parPortion`) :
@@ -392,11 +420,13 @@ Exemple : homme, 25 ans, 70 kg, 175 cm, activité modérée → MB = 1 674 kcal,
 | [TheMealDB](https://www.themealdb.com/api.php) | V1 à V3, V5 | En anglais, sans valeurs nutritionnelles |
 | [Spoonacular](https://spoonacular.com/food-api) | V4 | Clé personnelle, quota gratuit limité, résultats en anglais |
 | YouTube (lecteur `youtube-nocookie.com`) | V4, V12 | Vidéos choisies par le script, à relire |
-| YouTube Data API | script Python | Quota de 10 000 unités par jour, 100 par recherche |
+| YouTube Data API | scripts Python (V12, V13) | Quota de 10 000 unités par jour, 100 par recherche ; au-delà, requêtes refusées (jamais facturées) |
+| [API Gemini](https://ai.google.dev/gemini-api/docs) | V13 (estimations) | Niveau gratuit à quotas réduits, remis à zéro à minuit (heure du Pacifique) ; conditions particulières dans l'Union européenne ; résultats à vérifier |
+| TikTok, Marmiton | V13 | Simples liens de recherche (pas d'API utilisée) |
 
 ## Règles de sécurité et de qualité
 
-- **Aucune clé d'API dans le code ni dans le dépôt** : la clé Spoonacular est saisie par l'utilisateur, la clé YouTube passe par une variable d'environnement.
+- **Aucune clé d'API dans le code ni dans le dépôt** : la clé Spoonacular est saisie par l'utilisateur, les clés YouTube et Gemini passent par les secrets du dépôt GitHub (variables d'environnement du workflow).
 - Toute chaîne venant d'une API est échappée avec `esc()` avant `innerHTML`.
 - Champs de données sans espaces ni accents (consigne du cours, évite les `undefined`).
 - Les nutriments et les besoins sont des estimations indicatives.
@@ -407,4 +437,5 @@ Exemple : homme, 25 ans, 70 kg, 175 cm, activité modérée → MB = 1 674 kcal,
 - Ingrédients de `recettes.json` : valeurs Ciqual 2025 (champ `ciqual` = code de l'aliment), sauf cottage cheese, skyr et whey, absents de la table (estimations, champ `source`).
 - Scan du code-barres : dépend de la caméra et de la lumière ; certains vieux navigateurs n'ont pas accès à la caméra (saisie manuelle possible).
 - Commandes vocales absentes de Firefox ; la reconnaissance dépend du navigateur et de la qualité du micro.
+- Estimations des vidéos (V13) : dépendent de la description (souvent sans quantités) et de la lecture par Gemini ; affichées comme « estimation automatique ».
 - Aucun test automatique : les tests sont faits à la main dans le navigateur.

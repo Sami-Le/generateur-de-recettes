@@ -20,6 +20,11 @@ on:
       - "recettes.json"
       - "scripts/generer_audio.py"
 
+# Un seul workflow à la fois écrit dans le dépôt (voix, vidéos…) : les autres attendent leur tour
+concurrency:
+  group: ecriture-depot
+  cancel-in-progress: false
+
 permissions:
   contents: write   # pour enregistrer le dossier audio/ dans le dépôt
 
@@ -74,5 +79,7 @@ jobs:
             echo "Aucun changement dans audio/."
           else
             git commit -m "Voix des recettes générée avec Piper (${{ steps.reglages.outputs.voix }})"
+            # Récupère ce qu'un autre workflow aurait enregistré entre-temps, puis envoie
+            git pull --rebase origin main
             git push
           fi

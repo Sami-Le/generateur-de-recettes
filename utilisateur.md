@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V12, `index11.html`).
+Ce guide explique comment utiliser la version actuelle du site (V13, `index12.html`).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
@@ -114,6 +114,14 @@ L'onglet **Recettes** réunit les 30 recettes françaises du site, avec leurs ca
 - **Recherche** par nom ou par ingrédient (ex. « thon », « banane ») et choix du type (repas, collation sucrée, collation salée).
 - Sur chaque recette : une image et **Voir la vidéo** quand une vidéo a été trouvée, **Cuisiner** (mode guidé à la voix, section 6) et **+ 1 portion au journal** (ajoutée au repas de l'heure : petit-déjeuner avant 10 h, déjeuner avant 15 h, collations avant 18 h, dîner ensuite).
 - En bas de l'onglet, **Plus d'idées** ouvre une recherche dans la base anglaise TheMealDB (section 7).
+- Sous la liste, **Vidéos de recettes** montre des vidéos pour l'ingrédient cherché (section 4 bis).
+
+## 4 bis. Vidéos de recettes (V13)
+
+- **Choisis un ingrédient** dans la liste de boutons (poulet, lentilles, courgette, skyr…) ou **tape-le** dans la recherche de l'onglet : le site affiche jusqu'à 10 vidéos de recettes en français trouvées sur YouTube. Les vidéos sont mises à jour chaque jour.
+- Clique sur une miniature pour **lire la vidéo** sur la page.
+- Les boutons **Voir plus sur YouTube**, **Voir plus sur TikTok** et **Voir plus sur Marmiton** ouvrent la recherche « recette + ingrédient » sur ces sites, dans un nouvel onglet. Ils marchent aussi pour un ingrédient absent de la liste (ex. « lasagnes »).
+- Certaines vidéos affichent des calories, protéines et sucres marqués **estimation automatique** : les ingrédients ont été lus dans la description de la vidéo par un outil d'IA (Gemini), puis les valeurs calculées avec la table Ciqual. Ouvre « Ingrédients lus dans la description » pour vérifier. Ces chiffres peuvent être faux : vérifie avant de les reporter dans ton journal.
 
 ## 5. Choisir une recette avec la carte des envies (V11)
 
@@ -193,6 +201,7 @@ Tout est enregistré **dans ton navigateur** (localStorage) : il n'y a pas de co
 | « Micro refusé » | Autorise le micro pour le site (icône à gauche de l'adresse), puis réactive les commandes vocales. |
 | « Accès à la caméra refusé » | Autorise la caméra pour le site (icône à gauche de l'adresse), puis clique à nouveau sur Scanner. |
 | Le scan ne lit pas le code | Éclaire bien l'emballage, tiens le téléphone à 10–20 cm et le code bien droit dans le cadre ; sinon tape les chiffres. |
+| Aucune vidéo pour mon ingrédient | Il n'est pas dans la liste des ingrédients suivis : utilise les boutons « Voir plus » vers YouTube, TikTok ou Marmiton. |
 | Le site ne parle pas | Vérifie le volume et la case « Lire les étapes à voix haute » ; sur iPhone, le mode silencieux coupe la voix. |
 
 Les valeurs affichées sont des **estimations indicatives**, pas un avis médical ni diététique.
