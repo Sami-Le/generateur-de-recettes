@@ -125,8 +125,14 @@ COURANTS = {
     "graine soja": "Soja, graine entière", "soja jaune": "Soja, graine entière", "maizena": "Amidon de maïs ou fécule de maïs",
     "fecule mais": "Amidon de maïs ou fécule de maïs", "pousse soja": "Graine germée de haricot mungo ou pousse de \"soja\", crue",
     "lait soja": "Boisson au soja, nature, enrichie en calcium, préemballée", "boisson soja": "Boisson au soja, nature, enrichie en calcium, préemballée",
+    "bouillon": "Bouillon de légumes, déshydraté reconstitué", "bouillon legume": "Bouillon de légumes, déshydraté reconstitué",
+    "bouillon volaille": "Bouillon de volaille, déshydraté reconstitué", "bouillon poulet": "Bouillon de volaille, déshydraté reconstitué",
+    "bouillon boeuf": "Bouillon de boeuf, déshydraté reconstitué",
     "lait amande": "Boisson à l'amande, préemballée (aliment moyen)", "lait avoine": "Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée",
 }
+# Mots de découpe ou de forme : ils ne disent pas quel aliment c'est (« pavé de saumon » = saumon)
+COUPES = {"pave", "filet", "dos", "morceau", "tranche", "escalope", "cube", "rondelle", "gousse", "branche", "brin",
+          "feuille", "entier", "entiere", "piece", "noisette", "pincee", "zeste"}
 # Aromates et assaisonnements : masse négligeable, comptés à 0 kcal (pas de correspondance hasardeuse)
 AROMATES = {"bouquet", "garni", "laurier", "thym", "romarin", "girofle", "sel", "poivre", "eau", "glacon", "muscade", "cannelle"}
 
@@ -172,12 +178,15 @@ def trouver_ciqual(nom, ciqual):
         return "aromate"
     # 1. Aliment courant dont tous les mots sont dans le nom (le plus précis gagne)
     #    (et seulement si le nom Ciqual couvre aussi les autres mots : « lait de coco » n'est pas « lait »)
-    refs = [(len(k), a) for k, a in ciqual["refs"] if k <= qs and not (qs - ETATS - k - set(mots(a[1])))]
+    refs = [(len(k), a) for k, a in ciqual["refs"] if k <= qs and not (qs - ETATS - COUPES - k - set(mots(a[1])))]
     if refs:
         return max(refs, key=lambda x: x[0])[1]
     # 2. Recherche par mots dans toute la table : au moins un mot en commun ;
     #    on préfère un aliment dont le nom commence par un mot cherché (« blanc de poireau » -> Poireau)
     cru = not (qs & {"cuit", "cuite", "cuits", "cuites"})
+    coupes = qs & COUPES
+    q = [m for m in q if m not in COUPES] or q
+    qs = set(q)
     meilleur, score_min = None, None
     for a, w in ciqual["aliments"]:
         ws = set(w)
@@ -186,7 +195,8 @@ def trouver_ciqual(nom, ciqual):
         manquants = len([m for m in q if m not in ws and m not in ETATS])
         particuliers = len((ws & PARTICULIERS) - qs)
         etat = 0 if (cru and ws & {"cru", "crue"}) or (not cru and ws & {"cuit", "cuite"}) else 1
-        score = (manquants, particuliers, 0 if w[0] in qs else 1, 0 if w[0] == q[0] else 1, etat, len(w))
+        # « filet de poulet » : à égalité, on préfère un nom Ciqual qui contient aussi « filet »
+        score = (manquants, -len(ws & coupes), particuliers, 0 if w[0] in qs else 1, 0 if w[0] == q[0] else 1, etat, len(w))
         if score_min is None or score < score_min:
             meilleur, score_min = a, score
     # Trop de mots non retrouvés : on préfère ne rien proposer

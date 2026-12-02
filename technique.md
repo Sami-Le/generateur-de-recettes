@@ -61,6 +61,9 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index12.html` | V13 : V12 + vidéos de recettes par ingrédient (`videos.json`, `estimations.json`), liens YouTube / TikTok / Marmiton |
 | `videos.json` | V13 : ingrédient → 10 vidéos YouTube (identifiant, titre, chaîne, miniature, date), régénéré chaque jour |
 | `estimations.json` | V13 : identifiant de vidéo → estimation nutritionnelle (statut, ingrédients lus, valeurs par portion ou pour 100 g) ; sert aussi de cache |
+| `recettes_videos.json` | Préparation V14 : recettes tirées des vidéos par Gemini (ingrédients, étapes avec début et fin en secondes, temps, portions, type, valeurs par portion Ciqual, statut `ok` / `incomplet` / `pas_une_recette` / `erreur_video`) ; sert aussi de cache |
+| `scripts/analyser_recettes_videos.py` | Préparation V14 : Gemini regarde des vidéos YouTube en entier (images et son) et produit `recettes_videos.json` ; 20 vidéos de 45 s à 8 min par jour au maximum |
+| `scripts/test_analyse_videos.py`, `.github/workflows/test-analyse-video.yml` | Test manuel de l'analyse vidéo (résultat téléchargeable, le dépôt n'est pas modifié) |
 | `scripts/videos_ingredients.py` | V13 : recherche des vidéos par ingrédient et estimation avec Gemini + Ciqual |
 | `.github/workflows/videos-ingredients.yml` | V13 : lance `videos_ingredients.py` chaque jour (et à la demande) avec les secrets `YOUTUBE_API_KEY` et `GEMINI_API_KEY` |
 | `recettes.json` | Ingrédients (valeurs pour 100 g) et recettes de la V4 |
@@ -364,6 +367,8 @@ flowchart TD
 - **Gemini** : appel REST `models/<modèle>:generateContent` avec l'en-tête `x-goog-api-key` et une sortie JSON imposée par un schéma (`portions`, `ingredients[{nom, grammes}]`, `liste_trouvee`). Modèle par défaut `gemini-3.8-flash` (variable `GEMINI_MODELE` pour en changer). Au plus `MAX_ESTIMATIONS` vidéos (60 par défaut) par exécution, 4 s entre deux appels ; chaque vidéo n'est analysée qu'une fois (cache dans `estimations.json`).
 - **Calcul** : chaque ingrédient est rapproché d'un aliment Ciqual (aliments courants de `recettes.json` et liste `COURANTS` d'abord, puis recherche par mots) ; l'estimation n'est gardée (`statut: ok`) que si au moins 85 % de la masse est reconnue. Sinon : `incomplet`, `sans_liste` ou `erreur`, non affichés.
 - **Page** : `chargerVideos()` (après `recettes.json`), `ingredientsCherches(q)` (mots sans accents ni pluriel, l'ingrédient le plus précis l'emporte : « pomme de terre » → Pommes de terre, pas Pomme), `rendreVideos()`, `carteVideo(v)`, `lienRecherche(terme)`. La section reste cachée si `videos.json` n'existe pas. Le lecteur n'est chargé qu'au clic.
+- **Recettes tirées des vidéos (préparation V14)** : après la recherche des vidéos, le même workflow lance `analyser_recettes_videos.py`. Gemini reçoit le lien YouTube de la vidéo (vidéos publiques seulement) et rend une fiche JSON (schéma imposé) : ingrédients avec `source` dit / écrit / estimé, étapes avec moments `MM:SS` convertis en secondes (un moment hors de la vidéo est écarté). Une vidéo de 2 à 4 minutes consomme environ 9 000 à 22 000 jetons (test du 2 décembre 2026). Statut `ok` seulement si le calcul Ciqual est complet et s'il y a au moins 2 étapes situées dans la vidéo. Cette étape continue même en cas d'erreur, pour ne pas bloquer l'enregistrement des vidéos.
+- **Correspondance Ciqual** : les mots de découpe (pavé, filet, tranche, gousse…) ne servent pas à choisir l'aliment (« pavé de saumon » → saumon) ; le bouillon est compté préparé, pas en poudre.
 - **Recherche** : depuis la V13, `sansAccent()` transforme aussi « œ » en « oe » et la recherche de recettes ignore le pluriel simple (« tomates » trouve « tomate »).
 
 ### Carte des envies (V11)

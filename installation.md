@@ -115,6 +115,8 @@ Si la recherche YouTube s'arrête en route (quota), les ingrédients non rafraî
 
 En local : `YOUTUBE_API_KEY=... GEMINI_API_KEY=... python scripts/videos_ingredients.py` (variables d'environnement, jamais dans le code).
 
+Le même workflow regarde aussi chaque jour jusqu'à 20 vidéos en entier avec Gemini (champ **max_analyses**) pour en tirer des recettes avec étapes (`recettes_videos.json`). Pour essayer l'analyse sur quelques vidéos sans rien modifier : **Actions → Test analyse vidéo → Run workflow**.
+
 Les trois workflows qui écrivent dans le dépôt (voix, vidéos des recettes, vidéos par ingrédient) partagent le groupe `ecriture-depot` : ils passent l'un après l'autre et récupèrent la dernière version du dépôt avant d'enregistrer.
 
 ### 6. Mettre à jour la table Ciqual (`aliments.json`)
