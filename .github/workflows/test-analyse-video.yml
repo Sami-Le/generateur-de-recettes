@@ -1,0 +1,41 @@
+# TEST : Gemini regarde quelques vidéos et en tire une fiche recette avec les moments de chaque étape.
+# Ne modifie pas le dépôt : le résultat se télécharge dans l'exécution (section « Artifacts »).
+name: Test analyse vidéo
+
+on:
+  workflow_dispatch:
+    inputs:
+      nb:
+        description: "Nombre de vidéos à analyser"
+        required: false
+        default: "4"
+      ids:
+        description: "Identifiants YouTube précis, séparés par des virgules (facultatif)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analyser les vidéos avec Gemini
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NB: ${{ inputs.nb }}
+          IDS: ${{ inputs.ids }}
+        run: python scripts/test_analyse_videos.py
+      - name: Garder le résultat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-analyse
+          path: test_analyse.json
+          if-no-files-found: ignore
