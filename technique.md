@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index12.html"]
+        H["index0.html à index13.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -59,6 +59,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index10.html` | V11 : V10 + carte des envies (onglet Cuisiner) |
 | `index11.html` | V12 : un seul onglet Recettes (filtres, images, vidéos), sans lien vers `index3.html` ; TheMealDB en section « Plus d'idées » |
 | `index12.html` | V13 : V12 + vidéos de recettes par ingrédient (`videos.json`, `estimations.json`), liens YouTube / TikTok / Marmiton |
+| `index13.html` | V14 : nouveau style (feuille de style maison, sans Tailwind), bandeau Ma journée, mode Zen, tiroir d'ajout rapide, catalogue unique (recettes.json + recettes_videos.json), fiche recette, mode Cuisine avec extraits et minuteur, liste de courses |
 | `videos.json` | V13 : ingrédient → 10 vidéos YouTube (identifiant, titre, chaîne, miniature, date), régénéré chaque jour |
 | `estimations.json` | V13 : identifiant de vidéo → estimation nutritionnelle (statut, ingrédients lus, valeurs par portion ou pour 100 g) ; sert aussi de cache |
 | `recettes_videos.json` | Préparation V14 : recettes tirées des vidéos par Gemini (ingrédients, étapes avec début et fin en secondes, temps, portions, type, valeurs par portion Ciqual, statut `ok` / `incomplet` / `pas_une_recette` / `erreur_video`) ; sert aussi de cache |
@@ -187,6 +188,11 @@ Exemple de `journalData` :
 | `profilUtilisateur` | V5 | Profil utilisé pour le calcul des besoins |
 | `spoonKey` | V4 | Clé Spoonacular saisie par l'utilisateur |
 | `profilRecettes` | V2 | Goûts (catégories et cuisines aimées) |
+| `modeZen` | V14 | `true` si le mode Zen est activé |
+| `favorisAliments` | V14 | Aliments favoris du tiroir d'ajout rapide : `{cle, nom, sous, fam, src, per100: {kcal,p,c,f}}` ou `portion` pour une recette |
+| `listeCourses` | V14 | `{recettes: {id: {nom, portions}}, libres: [{id, nom, qte, rayon}], coches: {cle: true}, placards: [id], retires: {cle: true}}` ; les articles sont recalculés à partir des recettes à chaque affichage |
+
+Depuis la V14, une entrée du journal ajoutée en portions (recette, ou aliment « récent » noté en portion) a `grams: 0` et `portions: n`.
 
 ## Calculs
 
@@ -370,6 +376,28 @@ flowchart TD
 - **Recettes tirées des vidéos (préparation V14)** : après la recherche des vidéos, le même workflow lance `analyser_recettes_videos.py`. Gemini reçoit le lien YouTube de la vidéo (vidéos publiques seulement) et rend une fiche JSON (schéma imposé) : ingrédients avec `source` dit / écrit / estimé, étapes avec moments `MM:SS` convertis en secondes (un moment hors de la vidéo est écarté). Une vidéo de 2 à 4 minutes consomme environ 9 000 à 22 000 jetons (test du 2 décembre 2026). Statut `ok` seulement si le calcul Ciqual est complet et s'il y a au moins 2 étapes situées dans la vidéo. Cette étape continue même en cas d'erreur, pour ne pas bloquer l'enregistrement des vidéos.
 - **Correspondance Ciqual** : les mots de découpe (pavé, filet, tranche, gousse…) ne servent pas à choisir l'aliment (« pavé de saumon » → saumon) ; le bouillon est compté préparé, pas en poudre.
 - **Recherche** : depuis la V13, `sansAccent()` transforme aussi « œ » en « oe » et la recherche de recettes ignore le pluriel simple (« tomates » trouve « tomate »).
+
+### V14 : catalogue unique, fiche, mode Cuisine et courses
+
+```mermaid
+flowchart TD
+    R["recettes.json<br/>30 recettes du site"] --> CAT["chargerCatalogue()<br/>CATALOGUE : même forme pour tout<br/>{id, src, nom, type, tags, portions, temps,<br/>image, video, ingredients, etapes, n}"]
+    RV["recettes_videos.json<br/>statut ok seulement"] --> CAT
+    CAT --> L["Liste filtrée<br/>correspond() : filtres, type, recherche"]
+    CAT --> CA["Carte des envies"]
+    L --> F["Fiche : portions, ingrédients,<br/>étapes avec ▶ moment"]
+    F --> J["ajouterPortion()<br/>journalData"]
+    F --> G["Mode Cuisine<br/>texte + voix + extrait vidéo<br/>start/end, minuteur"]
+    F --> C["ajouterAuxCourses()<br/>listeCourses"]
+    C --> A["articles() : additionne par code Ciqual,<br/>rayon selon le groupe Ciqual"]
+```
+
+- **Recettes du site** : `n = parPortion(r)` comme avant ; les étapes n'ont pas de moments (la vidéo associée montre une recette proche). Les textes lus en mode Cuisine restent identiques à ceux de `scripts/generer_audio.py` pour les portions d'origine : les 140 fichiers MP3 Piper sont toujours utilisés (vérifié).
+- **Recettes tirées des vidéos** : `n = nutrition` de `recettes_videos.json`, `s100 = pour_100g.s`. En mode Cuisine, chaque étape charge `youtube-nocookie.com/embed/ID?start=début&end=fin&autoplay=1&mute=1` : l'extrait est muet pour laisser la voix lire l'étape.
+- **Minuteur** : une durée trouvée dans le texte de l'étape (« 5 minutes ») est proposée et réglée automatiquement ; sonnerie (Web Audio) et vibration à la fin ; commande vocale « minuteur ».
+- **Courses** : rayon d'un article = groupe Ciqual du code de l'ingrédient (`aliments.json`, colonne groupe) ; sans code, famille devinée par le nom. Les « placards » sont des listes de mots-clés.
+- **Mode Zen** : classe `zen` sur `body` ; tout ce qui porte la classe `chiffre` est masqué, ce qui porte `zen-seul` n'apparaît qu'en mode Zen.
+- **Correction** : la tolérance aux fautes (V7) acceptait par erreur un mot à une faute de plus que le seuil (« skyr » devenait « sur ») ; corrigé en V14.
 
 ### Carte des envies (V11)
 

@@ -128,6 +128,8 @@ COURANTS = {
     "bouillon": "Bouillon de légumes, déshydraté reconstitué", "bouillon legume": "Bouillon de légumes, déshydraté reconstitué",
     "bouillon volaille": "Bouillon de volaille, déshydraté reconstitué", "bouillon poulet": "Bouillon de volaille, déshydraté reconstitué",
     "bouillon boeuf": "Bouillon de boeuf, déshydraté reconstitué",
+    "creme liquide": "Crème 30% MG, fluide, UHT", "creme fluide": "Crème 30% MG, fluide, UHT", "creme entiere": "Crème 30% MG, fluide, UHT",
+    "vin blanc": "Vin blanc sec", "vin rouge": "Vin rouge", "lait entier": "Lait entier, UHT", "lait ecreme": "Lait écrémé, UHT",
     "lait amande": "Boisson à l'amande, préemballée (aliment moyen)", "lait avoine": "Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée",
 }
 # Mots de découpe ou de forme : ils ne disent pas quel aliment c'est (« pavé de saumon » = saumon)

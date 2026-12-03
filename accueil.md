@@ -24,7 +24,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 
 ```mermaid
 flowchart TD
-    A["Accueil<br/>index.html"] --> V13["V13 actuelle<br/>index12.html"]
+    A["Accueil<br/>index.html"] --> V14["V14 actuelle<br/>index13.html"]
+    A --> V13["V13 Vidéos par ingrédient<br/>index12.html"]
     A --> V12["V12 Onglet Recettes unique<br/>index11.html"]
     A --> V11["V11 Carte des envies<br/>index10.html"]
     A --> V10["V10 Scan code-barres<br/>index9.html"]
@@ -39,10 +40,12 @@ flowchart TD
     A --> V1["V1 Recettes par ingrédients<br/>index0.html"]
     A --> G["Test Grist<br/>grist-widget.html"]
 
-    V13 --> J["Onglet Journal"]
-    V13 --> H["Onglet Historique"]
-    V13 --> C["Onglet Recettes<br/>filtres, carte des envies,<br/>mode guidé à la voix, vidéos par ingrédient,<br/>idées en anglais"]
-    V13 --> P["Onglet Profil"]
+    V14 --> B["Bandeau Ma journée<br/>et mode Zen"]
+    V14 --> J["Onglet Journal<br/>tiroir d'ajout rapide"]
+    V14 --> C["Onglet Recettes<br/>catalogue unique, fiche,<br/>mode Cuisine, carte des envies"]
+    V14 --> L["Onglet Courses<br/>liste par rayon"]
+    V14 --> H["Onglet Historique"]
+    V14 --> P["Onglet Profil"]
 ```
 
 ## Évolution du projet
@@ -65,6 +68,7 @@ timeline
     V11 index10.html : Carte des envies : Choisir une recette selon son envie ou ses calories restantes
     V12 index11.html : Un seul onglet Recettes : Filtres protéines, sucres, végétarien, rapide : Images et vidéos
     V13 index12.html : Vidéos de recettes par ingrédient : Liens YouTube, TikTok, Marmiton : Estimations nutritionnelles automatiques
+    V14 index13.html : Nouveau style : Mode Zen et ajout rapide : Recettes tirées des vidéos et mode Cuisine en extraits : Liste de courses
 ```
 
 | Version | Fichier | Nouveautés |
@@ -82,6 +86,7 @@ timeline
 | V11 | `index10.html` | **Carte des envies** (onglet Cuisiner) : les recettes placées sur une carte sucré ↔ salé et léger ↔ copieux ; on touche la carte ou on choisit une envie (« Envie de douceur », « Grosse faim », « Selon ce qu'il me reste aujourd'hui »…) pour obtenir des propositions |
 | V12 | `index11.html` | **Un seul onglet Recettes** : les recettes françaises (ex-page « Recettes protéinées ») avec filtres à cocher (riche en protéines, faible en sucres, végétarien, rapide), recherche, images et vidéos YouTube, ajout d'une portion au journal ; les idées en anglais (TheMealDB) passent dans une section « Plus d'idées » |
 | V13 | `index12.html` | **Vidéos de recettes** : une cinquantaine d'ingrédients courants, 10 vidéos YouTube en français par ingrédient, mises à jour chaque jour ; boutons « Voir plus » vers YouTube, TikTok et Marmiton ; pour certaines vidéos, **estimation automatique** des calories, protéines et sucres à partir des ingrédients lus dans la description |
+| V14 | `index13.html` | **Nouveau style** (inspiré de maquettes réalisées avec Gemini) ; **bandeau « Ma journée »** sur tous les onglets ; **mode Zen** qui masque les chiffres ; **tiroir d'ajout rapide** par repas (récents, favoris, code-barres) ; **un seul catalogue** de recettes (site + recettes tirées des vidéos) avec **fiche recette** ; **mode Cuisine** avec l'extrait vidéo de chaque étape et un **minuteur** ; **liste de courses** par rayon ; TheMealDB retiré |
 
 ## Technologies
 

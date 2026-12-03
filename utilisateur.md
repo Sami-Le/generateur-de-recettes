@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V13, `index12.html`).
+Ce guide explique comment utiliser la version actuelle du site (V14, `index13.html`).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
@@ -13,8 +13,9 @@ flowchart LR
     C --> D["Journal : ajouter<br/>les aliments du jour"]
     D --> E["Historique : suivre<br/>la semaine"]
     E --> D
-    D -.-> F["Recettes : filtres,<br/>Cuisiner ou + 1 portion"]
+    D -.-> F["Recettes : fiche,<br/>mode Cuisine, + Courses"]
     F -.-> D
+    F -.-> G["Courses : liste<br/>par rayon"]
 ```
 
 ## 1. Renseigner son profil et calculer ses besoins
@@ -103,7 +104,28 @@ Onglet **Historique** :
   - petit cadre pointillé : pas de saisie ce jour-là.
 - Le tableau détaille chaque jour (calories, écart à l'objectif, protéines, glucides, lipides, eau). Le bouton **Ouvrir** affiche le journal de ce jour pour le compléter.
 
-## 4. Trouver une recette (onglet Recettes, V12)
+## 0. Nouveautés de la V14
+
+- **Bandeau « Ma journée »** en haut de chaque onglet : calories du jour, ce qu'il reste, protéines, glucides et lipides. Le bouton **✨ Dans mon budget** ouvre les recettes qui rentrent dans ce qu'il te reste.
+- **Mode Zen** (interrupteur 🌿 en haut à droite, ou dans le Profil) : les calories et les macros disparaissent de tout le site. Le journal continue d'enregistrer ce que tu manges.
+- **Ajout rapide** : dans le Journal, chaque repas a un bouton **+ Ajout rapide** qui ouvre un tiroir :
+  - choisis le repas (petit-déj, déjeuner, collation, dîner) ;
+  - tape un aliment, ou choisis dans **Récents** (ce que tu as déjà noté) ou **Favoris** (touche ♡ pour garder un aliment) ;
+  - règle la quantité (−/+, 50, 100, 150, 200 g) : l'aperçu montre ce qu'il te restera dans la journée ;
+  - le code-barres (saisi ou scanné) est dans « Code-barres d'un produit », en bas du tiroir.
+- **Recettes** : une seule liste (voir section 4), une **fiche** par recette, un **mode Cuisine** avec minuteur et extraits vidéo (section 6).
+- **Courses** : un nouvel onglet avec la liste par rayon (section 7).
+
+## 4. Trouver une recette (onglet Recettes)
+
+> **V14** : les recettes du site et les **recettes tirées de vidéos** sont dans **une seule liste**. Une seule barre de recherche (avec suggestions), des filtres en boutons (dont **Dans mon budget**), et le type **Tirées de vidéos**. Toucher une recette ouvre sa **fiche** :
+> - à gauche : photo ou vidéo, choix des **portions** (1, 2, 4 pers.), valeurs par portion et part de ton objectif du jour, **Ajouter 1 portion à mon journal**, **Lancer le mode Cuisine**, **Envoyer les ingrédients aux courses** ;
+> - à droite : ingrédients à cocher (quantités recalculées selon les portions) et étapes. Pour une recette tirée d'une vidéo, chaque étape a un bouton **▶ 02:15** qui lance la vidéo à ce moment.
+> - Les recettes tirées de vidéos sont produites automatiquement par Gemini en regardant la vidéo : certaines quantités sont **estimées** à l'image (étiquette « estimée »). Vérifie avec la vidéo.
+> - Quand tu cherches un ingrédient, **Plus de vidéos** montre les vidéos pas encore transformées en fiches, et les liens **Voir plus sur YouTube / TikTok / Marmiton**. La section « Plus d'idées » (TheMealDB, en anglais) a été retirée.
+> - La **carte des envies** est dans le bouton **Carte des envies** en haut de l'onglet.
+
+Ce qui suit décrit la V12 et la V13, toujours valable pour les filtres.
 
 L'onglet **Recettes** réunit les 30 recettes françaises du site, avec leurs calories, protéines et sucres par portion.
 
@@ -177,7 +199,15 @@ stateDiagram-v2
 
 > Les commandes vocales marchent dans Chrome, Edge et Safari, pas dans Firefox (la lecture à voix haute et les boutons, si). Le micro ne fonctionne que sur le site en ligne (https) ou en local (`localhost`).
 
-## 7. Plus d'idées (recettes en anglais)
+## 7. Faire ses courses (onglet Courses, V14)
+
+- Dans une fiche recette ou sur une carte, **+ Courses** envoie les ingrédients dans la liste, pour le nombre de personnes choisi. Les ingrédients communs à plusieurs recettes sont additionnés.
+- La liste est rangée **par rayon** (fruits et légumes, frais, viandes-poissons-œufs, épicerie, boulangerie et divers). Touche un article pour le cocher.
+- En haut : la progression du panier, les **recettes incluses** (− / + pour changer le nombre de personnes, ✕ pour retirer une recette) et le **Mode magasin** (cases et textes plus grands).
+- **Déjà dans mes placards** : coche ce que tu as déjà (huile, sel et poivre, épices, ail et oignon…) pour le masquer de la liste.
+- **Ajouter un article** libre (ex. « citrons », « 250 g ») dans le rayon de ton choix. **Retirer les cochés** vide ce qui est déjà dans le panier.
+
+## 7 bis. Plus d'idées (recettes en anglais, jusqu'à la V13)
 
 En bas de l'onglet **Recettes**, ouvre **Plus d'idées** et indique des ingrédients séparés par des virgules (ex. « poulet, riz ») : le site cherche des recettes dans la base TheMealDB (en anglais, sans valeurs nutritionnelles ; tu saisis les calories de ta portion pour l'ajouter au journal). Les filtres ne s'appliquent pas à ces recettes.
 
@@ -187,7 +217,7 @@ Tout est enregistré **dans ton navigateur** (localStorage) : il n'y a pas de co
 
 - tes données ne passent pas d'un ordinateur ou d'un navigateur à l'autre ;
 - vider les données du site dans le navigateur efface le journal ;
-- le bouton **Effacer toutes mes données** (onglet Profil) vide le journal.
+- le bouton **Effacer toutes mes données** (onglet Profil) vide le journal, et depuis la V14 les favoris et la liste de courses.
 
 ## Questions fréquentes
 
@@ -197,6 +227,8 @@ Tout est enregistré **dans ton navigateur** (localStorage) : il n'y a pas de co
 | Un produit n'a pas de calories | Il n'est pas affiché : la fiche Open Food Facts est incomplète. Essaie un autre produit. |
 | Le bouton « Utiliser comme objectif » est grisé | Une valeur du profil est hors limites (âge 15–100 ans, poids 30–300 kg, taille 120–230 cm). |
 | Mon historique est vide | Les données sont propres à chaque navigateur : utilise celui où tu as rempli ton journal. |
+| Je ne vois plus les calories | Le **mode Zen** est activé : touche l'interrupteur 🌿 en haut, ou « Réafficher les chiffres ». |
+| L'extrait vidéo ne se lance pas en mode Cuisine | Le navigateur bloque parfois la lecture automatique : touche la vidéo. Elle est sans le son pour laisser la voix lire l'étape. |
 | Le bouton « Activer les commandes vocales » n'apparaît pas | Le navigateur ne gère pas la reconnaissance vocale (Firefox) : utilise Chrome, Edge ou Safari. |
 | « Micro refusé » | Autorise le micro pour le site (icône à gauche de l'adresse), puis réactive les commandes vocales. |
 | « Accès à la caméra refusé » | Autorise la caméra pour le site (icône à gauche de l'adresse), puis clique à nouveau sur Scanner. |

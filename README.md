@@ -21,6 +21,8 @@ Projet réalisé dans le cadre du cours de programmation Web (Master Numérique,
 | `index10.html` | Version 11 : carte des envies pour choisir une recette |
 | `index11.html` | Version 12 : un seul onglet Recettes avec filtres, images et vidéos |
 | `index12.html` | Version 13 : vidéos de recettes par ingrédient, liens YouTube / TikTok / Marmiton, estimations nutritionnelles |
+| `index13.html` | Version 14 : nouveau style, bandeau Ma journée, mode Zen, ajout rapide, catalogue unique, fiche recette, mode Cuisine avec extraits vidéo, liste de courses |
+| `recettes_videos.json` | Recettes tirées des vidéos par Gemini (étapes avec leurs moments dans la vidéo), mis à jour chaque jour |
 | `videos.json`, `estimations.json` | V13 : vidéos par ingrédient et estimations, mis à jour chaque jour par `.github/workflows/videos-ingredients.yml` |
 | `audio/` | Voix des recettes en MP3, générée par `scripts/generer_audio.py` (automatiquement par GitHub Actions, `.github/workflows/voix.yml`) |
 | `aliments.json` | Table Ciqual 2025 convertie (aliments génériques, valeurs pour 100 g) |
@@ -61,7 +63,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | Ciqual | Valeurs nutritionnelles des ingrédients de `recettes.json` vérifiées et alignées sur la table Ciqual 2025 (livré) |
 | V12 | Un seul onglet Recettes : filtres riche en protéines, faible en sucres, végétarien, rapide ; images et vidéos YouTube (workflow GitHub) ; TheMealDB en complément (livrée) |
 | V13 | Vidéos de recettes en français par ingrédient (YouTube, mises à jour chaque jour), liens YouTube / TikTok / Marmiton, estimation automatique des valeurs nutritionnelles à partir de la description des vidéos (Gemini + Ciqual) |
-| Suite | FatSecret via un serveur relais |
+| V14 | Nouveau style inspiré de maquettes réalisées avec Gemini (sans Tailwind) ; bandeau « Ma journée » ; mode Zen (masque les chiffres) ; tiroir d'ajout rapide par repas avec récents et favoris ; un seul catalogue (30 recettes du site + recettes tirées des vidéos par Gemini) ; fiche recette (portions, ingrédients à cocher, étapes avec moments de la vidéo) ; mode Cuisine avec extrait vidéo par étape et minuteur ; liste de courses par rayon (placards, mode magasin) ; TheMealDB retiré |
+| Suite | Semainier, vide-frigo, bilan 7 jours avec tampons, carnet de recettes, atelier bol (maquettes) ; FatSecret via un serveur relais |
 | Piste | Veille automatique de recettes populaires (tâche planifiée qui met à jour un fichier JSON après relecture humaine) |
 
 ## Choix techniques
@@ -76,6 +79,7 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | Données utilisateur | localStorage |
 | Voix (V8) | Web Speech API du navigateur : synthèse et reconnaissance vocales |
 | Vidéos par ingrédient (V13) | YouTube Data API, appelée chaque jour par un workflow GitHub (clé dans les secrets) |
+| Recettes tirées des vidéos (V14) | API Gemini (analyse de la vidéo YouTube : ingrédients, étapes et leurs moments) + table Ciqual pour le calcul |
 | Estimations nutritionnelles (V13) | API Gemini (lecture des ingrédients dans la description) + table Ciqual pour le calcul |
 | Voix identique partout (V9) | Piper (voix choisie au lancement, par défaut fr_FR-siwis-medium, CC BY 4.0), fichiers MP3 générés par GitHub Actions ou en local |
 | Données tabulaires | Grist (vue personnalisée) |
