@@ -359,7 +359,16 @@ main{padding:1.5rem 1rem 3rem}
 .logo b{font-size:1.5rem;line-height:1.1}
 .logo small{font-size:.6875rem;margin-top:.15rem}
 .onglets .btn{min-height:0;padding:.5rem 1rem;font-size:.875rem;font-weight:600}
-@media (min-width:860px){ .onglets{margin:0 auto} }
+/* Correctif : le rebord des boutons (ombre de 3 px) était coupé par la zone qui défile ; onglets sur la même ligne seulement s'il y a la place */
+.onglets{padding:2px 2px 6px !important;margin-bottom:-4px}
+.onglets .compteur:empty{display:none}
+@media (min-width:860px) and (max-width:1079px){ .onglets{order:3 !important;width:100% !important;margin:0} }
+@media (min-width:1080px){ .onglets{order:0;width:auto;margin:0 auto} }
+@media (max-width:640px){
+  .onglets{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  .onglets.fin{-webkit-mask-image:none;mask-image:none}
+  .onglets .btn{padding:.45rem .85rem;font-size:.8125rem}
+}
 .zen-btn{min-height:0;padding:.4rem .75rem;font-size:.75rem}
 .btn{min-height:0;padding:.55rem 1.1rem;font-size:.875rem}
 .btn.petit{min-height:0;padding:.375rem .875rem;font-size:.75rem;font-weight:700}
@@ -950,6 +959,10 @@ function basculerZen(){
   toast(zen ? "Mode Zen activé 🌿" : "Mode Zen désactivé", zen ? "Les calories et les macros sont masquées dans tout le site." : "Les repères caloriques sont de nouveau visibles.");
 }
 $("zenBtn").onclick = basculerZen;
+// Sur téléphone, le fondu à droite des onglets disparaît quand on a fait défiler jusqu'au bout
+const ong = document.querySelector(".onglets");
+const majFondu = () => ong.classList.toggle("fin", ong.scrollLeft + ong.clientWidth >= ong.scrollWidth - 4);
+ong.addEventListener("scroll", majFondu, {passive: true}); window.addEventListener("resize", majFondu);
 $("zenProfil").onclick = basculerZen;
 document.addEventListener("click", ev => { if(ev.target.closest("[data-zen-off]") && zen) basculerZen(); });
 
@@ -979,7 +992,7 @@ function renderJournee(){
       <button type="button" class="btn beurre" id="budgetBtn">✨ Dans mon budget</button>`;
   const b = $("budgetBtn");
   if(b) b.onclick = () => { showTab("recettes"); filtres.add("budget"); majPilulesFiltres(); chargerCatalogue().then(rendreRecettes); };
-  $("nbJournal").textContent = T.items;
+  $("nbJournal").textContent = T.items || "";
 }
 
 /* ---------- Journal du jour choisi ---------- */
@@ -1032,7 +1045,7 @@ function showTab(name){
     $("tab-" + n).hidden = n !== name;
     const b = document.querySelector(`.onglets [data-tab=${n}]`);
     b.classList.toggle("on", n === name);
-    if(n === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    if(n === name){ b.setAttribute("aria-current", "page"); b.scrollIntoView({block: "nearest", inline: "nearest", behavior: "smooth"}); } else b.removeAttribute("aria-current");
   }
   if(name === "historique") renderHistory();
   if(name === "recettes") chargerCatalogue().then(rendreRecettes);
@@ -2014,7 +2027,7 @@ function texteQuantite(a){
 }
 function majCompteurCourses(){
   const tous = CATALOGUE.length || !Object.keys(courses.recettes).length ? articles().filter(a => !dansPlacard(a.nom)) : null;
-  $("nbCourses").textContent = tous ? tous.filter(a => !courses.coches[a.cle]).length : Object.keys(courses.recettes).length + courses.libres.length;
+  $("nbCourses").textContent = (tous ? tous.filter(a => !courses.coches[a.cle]).length : Object.keys(courses.recettes).length + courses.libres.length) || "";
 }
 function renderCourses(){
   const tous = articles(), actifs = tous.filter(a => !dansPlacard(a.nom));
@@ -2023,7 +2036,7 @@ function renderCourses(){
   $("coursesPct").textContent = pct + " %";
   $("coursesBarre").style.width = pct + "%";
   $("nbAcheter").textContent = total - coches;
-  $("nbCourses").textContent = total - coches;
+  $("nbCourses").textContent = (total - coches) || "";
   const rec = Object.entries(courses.recettes);
   $("coursesRecettes").innerHTML = rec.length ? `<span class="petit" style="align-self:center;font-weight:600">Recettes incluses :</span>` + rec.map(([id, x]) => `<span class="badge gris" style="padding:.25rem .3rem .25rem .7rem;gap:.35rem">🍲 ${esc(x.nom)}
       <button type="button" class="btn rond petit" style="width:28px;min-height:28px" data-cpers="${esc(id)}:-1" aria-label="Une personne de moins pour ${esc(x.nom)}">−</button>
@@ -2198,6 +2211,7 @@ appliquerZen();
 computeNeeds(false);
 majJour();
 majCompteurCourses();
+majFondu();
 if(grandEcran()) ouvrirTiroir(repasDuMoment(), true); else majTiroirOuvert();
 // Le compteur des courses a besoin des recettes : on les charge en arrière-plan
 if(Object.keys(courses.recettes).length) chargerCatalogue().then(() => { chargerCiqual().then(majCompteurCourses); });
