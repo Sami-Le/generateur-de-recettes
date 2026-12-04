@@ -22,6 +22,7 @@ Projet réalisé dans le cadre du cours de programmation Web (Master Numérique,
 | `index11.html` | Version 12 : un seul onglet Recettes avec filtres, images et vidéos |
 | `index12.html` | Version 13 : vidéos de recettes par ingrédient, liens YouTube / TikTok / Marmiton, estimations nutritionnelles |
 | `index13.html` | Version 14 : nouveau style, bandeau Ma journée, mode Zen, ajout rapide, catalogue unique, fiche recette, mode Cuisine avec extraits vidéo, liste de courses |
+| `index14.html` | Version 15 : V14 avec les espacements et tailles des maquettes, tiroir d'ajout rapide en colonne sur grand écran |
 | `recettes_videos.json` | Recettes tirées des vidéos par Gemini (étapes avec leurs moments dans la vidéo), mis à jour chaque jour |
 | `videos.json`, `estimations.json` | V13 : vidéos par ingrédient et estimations, mis à jour chaque jour par `.github/workflows/videos-ingredients.yml` |
 | `audio/` | Voix des recettes en MP3, générée par `scripts/generer_audio.py` (automatiquement par GitHub Actions, `.github/workflows/voix.yml`) |
@@ -64,6 +65,7 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 | V12 | Un seul onglet Recettes : filtres riche en protéines, faible en sucres, végétarien, rapide ; images et vidéos YouTube (workflow GitHub) ; TheMealDB en complément (livrée) |
 | V13 | Vidéos de recettes en français par ingrédient (YouTube, mises à jour chaque jour), liens YouTube / TikTok / Marmiton, estimation automatique des valeurs nutritionnelles à partir de la description des vidéos (Gemini + Ciqual) |
 | V14 | Nouveau style inspiré de maquettes réalisées avec Gemini (sans Tailwind) ; bandeau « Ma journée » ; mode Zen (masque les chiffres) ; tiroir d'ajout rapide par repas avec récents et favoris ; un seul catalogue (30 recettes du site + recettes tirées des vidéos par Gemini) ; fiche recette (portions, ingrédients à cocher, étapes avec moments de la vidéo) ; mode Cuisine avec extrait vidéo par étape et minuteur ; liste de courses par rayon (placards, mode magasin) ; TheMealDB retiré |
+| V15 | Espacements et tailles repris des maquettes (Tailwind compilé pour les mesurer) ; tiroir d'ajout rapide en colonne à droite du journal sur grand écran ; filtres de recettes en une rangée (actif en terracotta) ; cartes de recettes avec « + Ajouter » au journal et 🛒 pour les courses ; quantités en gras dans la fiche ; × par article dans les courses |
 | Suite | Semainier, vide-frigo, bilan 7 jours avec tampons, carnet de recettes, atelier bol (maquettes) ; FatSecret via un serveur relais |
 | Piste | Veille automatique de recettes populaires (tâche planifiée qui met à jour un fichier JSON après relecture humaine) |
 

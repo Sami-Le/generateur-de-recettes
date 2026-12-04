@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index13.html"]
+        H["index0.html à index14.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -60,6 +60,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index11.html` | V12 : un seul onglet Recettes (filtres, images, vidéos), sans lien vers `index3.html` ; TheMealDB en section « Plus d'idées » |
 | `index12.html` | V13 : V12 + vidéos de recettes par ingrédient (`videos.json`, `estimations.json`), liens YouTube / TikTok / Marmiton |
 | `index13.html` | V14 : nouveau style (feuille de style maison, sans Tailwind), bandeau Ma journée, mode Zen, tiroir d'ajout rapide, catalogue unique (recettes.json + recettes_videos.json), fiche recette, mode Cuisine avec extraits et minuteur, liste de courses |
+| `index14.html` | V15 : V14 + bloc CSS « V15 » reprenant les mesures des maquettes (Tailwind compilé localement pour les afficher), tiroir intégré à la grille du journal au-delà de 1024 px (`majTiroirOuvert()`), filtre « Toutes » et sélecteur `#typeRecette`, bouton `data-ajout-journal` sur les cartes |
 | `videos.json` | V13 : ingrédient → 10 vidéos YouTube (identifiant, titre, chaîne, miniature, date), régénéré chaque jour |
 | `estimations.json` | V13 : identifiant de vidéo → estimation nutritionnelle (statut, ingrédients lus, valeurs par portion ou pour 100 g) ; sert aussi de cache |
 | `recettes_videos.json` | Préparation V14 : recettes tirées des vidéos par Gemini (ingrédients, étapes avec début et fin en secondes, temps, portions, type, valeurs par portion Ciqual, statut `ok` / `incomplet` / `pas_une_recette` / `erreur_video`) ; sert aussi de cache |

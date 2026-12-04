@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V14, `index13.html`).
+Ce guide explique comment utiliser la version actuelle du site (V15, `index14.html`). La V15 a les mêmes fonctions que la V14 avec la mise en page des maquettes : sur ordinateur, le tiroir d'ajout rapide reste ouvert à droite du journal (✕ pour le fermer, « + Ouvrir l'ajout rapide » pour le rouvrir) ; dans Recettes, les filtres sont sur une rangée (« Toutes » les enlève), le type est dans une liste, et chaque carte a **+ Ajouter** (une portion au journal) et 🛒 (aux courses).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
