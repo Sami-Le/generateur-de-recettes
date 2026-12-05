@@ -411,6 +411,11 @@ h1{font-size:1.5rem;font-weight:600}
 @media (min-width:1024px){
   .journal-grille.tiroir-ouvert{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:1.5rem;align-items:start}
   .journal-grille .tiroir{position:sticky;top:5.5rem;inset:auto;width:auto;max-height:calc(100vh - 7rem);border:1px solid var(--bord);border-radius:20px;box-shadow:none;z-index:1;overflow:hidden}
+  /* Grand écran : le tiroir suit la page (plus de zone coupée) ; seule la liste des résultats défile */
+  .journal-grille .tiroir{position:relative;top:auto;height:auto;max-height:none;overflow:visible}
+  .journal-grille .tiroir-liste{flex:none;min-height:110px;max-height:300px}
+  .journal-grille .tiroir-reglage{max-height:none;overflow:visible;border-radius:0 0 20px 20px}
+  .journal-grille #addBtn{position:static}
   .voile{display:none !important}
 }
 @media (min-width:1280px){ .journal-grille.tiroir-ouvert{grid-template-columns:minmax(0,1fr) 440px} }
@@ -427,7 +432,11 @@ h1{font-size:1.5rem;font-weight:600}
 .res{padding:.625rem}
 .res .nom>span{font-size:.875rem}
 .res .nom>small{font-size:.6875rem}
-.tiroir-reglage{padding:1rem;gap:.875rem}
+/* Correctif : hauteur fixe du tiroir ; la liste rétrécit et la zone de réglage défile, le bouton Ajouter reste visible */
+.tiroir{height:92vh;height:92dvh}
+.tiroir-liste{min-height:0;flex:1 1 auto}
+.tiroir-reglage{padding:1rem;gap:.875rem;flex:0 1 auto;max-height:64%;overflow-y:auto}
+#addBtn{position:sticky;bottom:0}
 .quantite{border-radius:16px;padding:.625rem}
 .quantite input{border:0;background:none;font-family:var(--serif);font-weight:700;font-size:1.125rem;min-height:0;padding:.2rem;width:90px}
 .impact{border-radius:16px;padding:.75rem;font-size:.6875rem}
@@ -1242,6 +1251,7 @@ function choisir(c){
   choisi = c;
   afficherListe();
   $("picked").hidden = false;
+  setTimeout(() => { const z = document.querySelector(".tiroir-reglage"); z.scrollTop = z.scrollHeight; $("addBtn").scrollIntoView({block: "nearest", behavior: "smooth"}); }, 30);
   $("pickedName").textContent = c.nom;
   $("grams").value = c.per100 ? Math.round(c.gDefaut || 100) : 1;
   $("grams").step = c.per100 ? 5 : 0.5;
@@ -1268,6 +1278,7 @@ function majApercu(){
   $("addBtn").textContent = `Ajouter au ${MEALS[meal].toLowerCase()}`.replace("au collation", "à la collation");
 }
 $("grams").addEventListener("input", majApercu);
+$("grams").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("addBtn").click(); } });
 $("addBtn").onclick = () => {
   if(!choisi) return;
   const v = valeursChoisies();
