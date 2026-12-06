@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index14.html"]
+        H["index0.html à index15.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -61,6 +61,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index12.html` | V13 : V12 + vidéos de recettes par ingrédient (`videos.json`, `estimations.json`), liens YouTube / TikTok / Marmiton |
 | `index13.html` | V14 : nouveau style (feuille de style maison, sans Tailwind), bandeau Ma journée, mode Zen, tiroir d'ajout rapide, catalogue unique (recettes.json + recettes_videos.json), fiche recette, mode Cuisine avec extraits et minuteur, liste de courses |
 | `index14.html` | V15 : V14 + bloc CSS « V15 » reprenant les mesures des maquettes (Tailwind compilé localement pour les afficher), tiroir intégré à la grille du journal au-delà de 1024 px (`majTiroirOuvert()`), filtre « Toutes » et sélecteur `#typeRecette`, bouton `data-ajout-journal` sur les cartes |
+| `index15.html` | V16 : V15 + onglets Semaine (`renderSemaine()`, clé `semainier`) et Frigo (`renderFrigo()`, liste `FRIGO`, clé `frigo`), fenêtres « Choisir une recette » et « Planifier » |
 | `videos.json` | V13 : ingrédient → 10 vidéos YouTube (identifiant, titre, chaîne, miniature, date), régénéré chaque jour |
 | `estimations.json` | V13 : identifiant de vidéo → estimation nutritionnelle (statut, ingrédients lus, valeurs par portion ou pour 100 g) ; sert aussi de cache |
 | `recettes_videos.json` | Préparation V14 : recettes tirées des vidéos par Gemini (ingrédients, étapes avec début et fin en secondes, temps, portions, type, valeurs par portion Ciqual, statut `ok` / `incomplet` / `pas_une_recette` / `erreur_video`) ; sert aussi de cache |
@@ -191,7 +192,9 @@ Exemple de `journalData` :
 | `profilRecettes` | V2 | Goûts (catégories et cuisines aimées) |
 | `modeZen` | V14 | `true` si le mode Zen est activé |
 | `favorisAliments` | V14 | Aliments favoris du tiroir d'ajout rapide : `{cle, nom, sous, fam, src, per100: {kcal,p,c,f}}` ou `portion` pour une recette |
-| `listeCourses` | V14 | `{recettes: {id: {nom, portions}}, libres: [{id, nom, qte, rayon}], coches: {cle: true}, placards: [id], retires: {cle: true}}` ; les articles sont recalculés à partir des recettes à chaque affichage |
+| `listeCourses` | V14 | `{recettes: {id: {nom, portions}}, libres: [{id, nom, qte, rayon}], coches: {cle: true}, placards: [id], retires: {cle: true}}` ; les articles sont recalculés à partir des recettes à chaque affichage ; V16 : `semaine: {id: portions}` et `semaineTitre` (recettes envoyées par le semainier, remplacées à chaque envoi) |
+| `semainier` | V16 | `{"AAAA-MM-JJ": {lunch: {id, portions, note?}, dinner: {...}}}` ; `note: true` quand le repas a été noté au journal |
+| `frigo` | V16 | Clés des ingrédients cochés dans le vide-frigo, ex. `["oeufs", "pates", "tomate"]` |
 
 Depuis la V14, une entrée du journal ajoutée en portions (recette, ou aliment « récent » noté en portion) a `grams: 0` et `portions: n`.
 
@@ -399,6 +402,29 @@ flowchart TD
 - **Courses** : rayon d'un article = groupe Ciqual du code de l'ingrédient (`aliments.json`, colonne groupe) ; sans code, famille devinée par le nom. Les « placards » sont des listes de mots-clés.
 - **Mode Zen** : classe `zen` sur `body` ; tout ce qui porte la classe `chiffre` est masqué, ce qui porte `zen-seul` n'apparaît qu'en mode Zen.
 - **Correction** : la tolérance aux fautes (V7) acceptait par erreur un mot à une faute de plus que le seuil (« skyr » devenait « sur ») ; corrigé en V14.
+
+### V16 : semainier et vide-frigo
+
+```mermaid
+flowchart TD
+    CAT["CATALOGUE<br/>(recettes du site + vidéos)"] --> CH["Fenêtre Choisir<br/>rendreChoix()"]
+    CAT --> RE["remplirCasesVides()<br/>type repas, sans doublon"]
+    CH --> P[("semainier<br/>date → lunch / dinner")]
+    RE --> P
+    FI["Fiche ou carte Frigo<br/>📅 Planifier"] --> PL["ouvrirPlanif()<br/>premier créneau libre"] --> P
+    P --> RS["renderSemaine()<br/>7 cartes, moyennes"]
+    P --> NO["noterAuJournal(k, s)"] --> J[("journalData")]
+    P --> SC["semaineAuxCourses()"] --> LC[("listeCourses.semaine")]
+    FR[("frigo")] --> AF["analyseFrigo(r)<br/>cleFrigo() par ingrédient"]
+    CAT --> AF
+    AF --> RF["renderFrigo()<br/>prêtes / 1-2 manquants"]
+    RF --> MC["manquantsAuxCourses(r)"] --> LC2[("listeCourses.libres")]
+```
+
+- **Semainier** : la semaine commence le lundi (`lundiDe()`), flèches pour changer de semaine. Les moyennes ne comptent que les repas prévus, une portion chacun (rien n'est inventé pour le petit-déjeuner). Sur téléphone, l'onglet défile jusqu'à la carte du jour (`allerAujourdhui()`).
+- **Reconnaissance des ingrédients** : `cleFrigo(nom)` met le nom sans accents et cherche des mots-clés **en début de mot** (« bœuf » ne contient pas « œuf », « corail » ne contient pas « ail »). Les expressions précises passent d'abord (« pomme de terre » avant « pomme », « fromage blanc » avant « fromage », « beurre de cacahuète » = fruits secs). Résultat : `"placard"` (sel, poivre, eau, huile, épices, condiments, farine, sucre, bouillon… ou un placard coché dans Courses), une clé de `FRIGO`, ou rien. Sur les 394 ingrédients des recettes, seuls « vin blanc » et « marron cuit » ne sont pas reconnus : ils comptent comme manquants.
+- **Classement** : une recette doit utiliser au moins un ingrédient coché ; « prête » s'il ne manque rien, « presque » s'il manque 1 ou 2 ingrédients (12 au plus, triées par nombre de manquants puis d'ingrédients utilisés).
+- **Clics dans les cartes** : les boutons 📅 et 🛒 sont dans des cartes cliquables (`data-fiche`) ; leur écouteur est posé sur `window` en phase de capture pour passer avant l'ouverture de la fiche.
 
 ### Carte des envies (V11)
 

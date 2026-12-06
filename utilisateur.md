@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V15, `index14.html`). La V15 a les mêmes fonctions que la V14 avec la mise en page des maquettes : sur ordinateur, le tiroir d'ajout rapide reste ouvert à droite du journal (✕ pour le fermer, « + Ouvrir l'ajout rapide » pour le rouvrir) ; dans Recettes, les filtres sont sur une rangée (« Toutes » les enlève), le type est dans une liste, et chaque carte a **+ Ajouter** (une portion au journal) et 🛒 (aux courses).
+Ce guide explique comment utiliser la version actuelle du site (V16, `index15.html`). La V16 ajoute deux onglets, **Semaine** et **Frigo** (sections 7 ter et 7 quater). La V15 avait les mêmes fonctions que la V14 avec la mise en page des maquettes : sur ordinateur, le tiroir d'ajout rapide reste ouvert à droite du journal (✕ pour le fermer, « + Ouvrir l'ajout rapide » pour le rouvrir) ; dans Recettes, les filtres sont sur une rangée (« Toutes » les enlève), le type est dans une liste, et chaque carte a **+ Ajouter** (une portion au journal) et 🛒 (aux courses).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
@@ -16,6 +16,9 @@ flowchart LR
     D -.-> F["Recettes : fiche,<br/>mode Cuisine, + Courses"]
     F -.-> D
     F -.-> G["Courses : liste<br/>par rayon"]
+    F -.-> S["Semaine : planifier<br/>déjeuners et dîners"]
+    S -.-> G
+    FR["Frigo : ce que j'ai"] -.-> F
 ```
 
 ## 1. Renseigner son profil et calculer ses besoins
@@ -207,6 +210,33 @@ stateDiagram-v2
 - **Déjà dans mes placards** : coche ce que tu as déjà (huile, sel et poivre, épices, ail et oignon…) pour le masquer de la liste.
 - **Ajouter un article** libre (ex. « citrons », « 250 g ») dans le rayon de ton choix. **Retirer les cochés** vide ce qui est déjà dans le panier.
 
+## 7 ter. Planifier sa semaine (onglet Semaine, V16)
+
+- Chaque jour a deux cases, **Déjeuner** et **Dîner**. Touche « + Planifier un repas » pour choisir une recette (recherche et filtres « Prêt en 15 min », « Riche en protéines », « Végé » ; « Toutes » montre aussi les collations).
+- **✨ Remplir les cases vides** tire au sort des recettes de repas qui ne sont pas déjà dans la semaine. ↻ change la recette d'une case, × la retire.
+- **− / +** règle le nombre de personnes (utilisé pour les quantités des courses). **⧉** recopie le repas au lendemain (pratique pour cuisiner une fois pour deux jours).
+- **✓ Noter** ajoute une portion au journal **du jour prévu**, dans le bon repas.
+- **🛒 Envoyer la semaine aux courses** met tous les ingrédients de la semaine dans la liste (un nouvel envoi remplace le précédent ; × sur « Semaine… » dans Courses pour la retirer).
+- Depuis une fiche recette ou le vide-frigo, **📅 Planifier** choisit le jour (14 jours à venir) et le repas ; le site propose la première case libre.
+- Le résumé donne la moyenne des repas prévus par jour planifié (petit-déjeuner et collations non comptés). En mode Zen, seul le nombre de repas est affiché.
+
+```mermaid
+flowchart LR
+    A["Case vide"] --> B["Choisir une recette<br/>ou Remplir les cases vides"]
+    B --> C["Case remplie<br/>personnes, ⧉, ↻, ×"]
+    C --> D["✓ Noter<br/>journal du jour prévu"]
+    C --> E["🛒 Semaine<br/>aux courses"]
+```
+
+## 7 quater. Que cuisiner avec ce que j'ai ? (onglet Frigo, V16)
+
+1. Touche les ingrédients que tu as (légumes et fruits, protéines, féculents et crèmerie). Le champ « Filtrer » aide à les retrouver ; les boutons « Les basiques », « Frigo de fin de semaine », « Express œufs & pâtes » en cochent plusieurs d'un coup.
+2. Le sel, le poivre, l'huile, les épices, les condiments, la farine, le sucre… sont toujours comptés comme disponibles, ainsi que ce que tu as coché dans **Courses › Déjà dans mes placards**.
+3. **Faisable tout de suite** : il ne manque rien. **À 1 ou 2 ingrédients près** : la carte indique ce qui manque ; **🛒 Manquants** les ajoute à la liste de courses.
+4. Touche une carte pour ouvrir la fiche, ou **📅 Planifier** pour la mettre dans ta semaine.
+
+Ta sélection est gardée dans le navigateur pour la prochaine visite.
+
 ## 7 bis. Plus d'idées (recettes en anglais, jusqu'à la V13)
 
 En bas de l'onglet **Recettes**, ouvre **Plus d'idées** et indique des ingrédients séparés par des virgules (ex. « poulet, riz ») : le site cherche des recettes dans la base TheMealDB (en anglais, sans valeurs nutritionnelles ; tu saisis les calories de ta portion pour l'ajouter au journal). Les filtres ne s'appliquent pas à ces recettes.
@@ -217,7 +247,7 @@ Tout est enregistré **dans ton navigateur** (localStorage) : il n'y a pas de co
 
 - tes données ne passent pas d'un ordinateur ou d'un navigateur à l'autre ;
 - vider les données du site dans le navigateur efface le journal ;
-- le bouton **Effacer toutes mes données** (onglet Profil) vide le journal, et depuis la V14 les favoris et la liste de courses.
+- le bouton **Effacer toutes mes données** (onglet Profil) vide le journal, et depuis la V14 les favoris et la liste de courses (depuis la V16, aussi le semainier et le frigo).
 
 ## Questions fréquentes
 
