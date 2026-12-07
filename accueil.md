@@ -24,7 +24,8 @@ Suivre ce qu'on mange est fastidieux : il faut chercher les valeurs nutritionnel
 
 ```mermaid
 flowchart TD
-    A["Accueil<br/>index.html"] --> V16["V16 actuelle<br/>index15.html"]
+    A["Accueil<br/>index.html"] --> V17["V17 actuelle<br/>index16.html"]
+    A --> V16["V16 Semainier et vide-frigo<br/>index15.html"]
     A --> V15["V15 Mesures des maquettes<br/>index14.html"]
     A --> V14["V14 Style des maquettes<br/>index13.html"]
     A --> V13["V13 Vidéos par ingrédient<br/>index12.html"]
@@ -42,14 +43,14 @@ flowchart TD
     A --> V1["V1 Recettes par ingrédients<br/>index0.html"]
     A --> G["Test Grist<br/>grist-widget.html"]
 
-    V16 --> B["Bandeau Ma journée<br/>et mode Zen"]
-    V16 --> J["Onglet Journal<br/>tiroir d'ajout rapide"]
-    V16 --> C["Onglet Recettes<br/>catalogue unique, fiche,<br/>mode Cuisine, carte des envies"]
-    V16 --> S["Onglet Semaine<br/>semainier"]
-    V16 --> F["Onglet Frigo<br/>vide-frigo"]
-    V16 --> L["Onglet Courses<br/>liste par rayon"]
-    V16 --> H["Onglet Historique"]
-    V16 --> P["Onglet Profil"]
+    V17 --> B["Bandeau Ma journée<br/>et mode Zen"]
+    V17 --> J["Onglet Journal<br/>tiroir d'ajout rapide,<br/>page Scanner"]
+    V17 --> C["Onglet Recettes<br/>catalogue unique, fiche,<br/>mode Cuisine vocal, boussole des envies"]
+    V17 --> S["Onglet Semaine<br/>semainier"]
+    V17 --> F["Onglet Frigo<br/>vide-frigo"]
+    V17 --> L["Onglet Courses<br/>liste par rayon"]
+    V17 --> H["Onglet Historique"]
+    V17 --> P["Onglet Profil"]
 ```
 
 ## Évolution du projet
@@ -75,6 +76,7 @@ timeline
     V14 index13.html : Nouveau style : Mode Zen et ajout rapide : Recettes tirées des vidéos et mode Cuisine en extraits : Liste de courses
     V15 index14.html : Espacements et tailles des maquettes : Tiroir d'ajout rapide en colonne
     V16 index15.html : Semainier : Vide-frigo
+    V17 index16.html : Boussole des envies : Mode Cuisine vocal redessiné : Page Scanner
 ```
 
 | Version | Fichier | Nouveautés |
@@ -95,6 +97,7 @@ timeline
 | V14 | `index13.html` | **Nouveau style** (inspiré de maquettes réalisées avec Gemini) ; **bandeau « Ma journée »** sur tous les onglets ; **mode Zen** qui masque les chiffres ; **tiroir d'ajout rapide** par repas (récents, favoris, code-barres) ; **un seul catalogue** de recettes (site + recettes tirées des vidéos) avec **fiche recette** ; **mode Cuisine** avec l'extrait vidéo de chaque étape et un **minuteur** ; **liste de courses** par rayon ; TheMealDB retiré |
 | V15 | `index14.html` | Mise en page **fidèle aux maquettes** : mêmes espacements et tailles (mesurés en compilant leur Tailwind) ; sur grand écran, le **tiroir d'ajout rapide** est une colonne à droite du journal ; filtres de recettes en une rangée ; « + Ajouter » une portion au journal depuis une carte |
 | V16 | `index15.html` | **Semainier** (onglet Semaine) : déjeuner et dîner des 7 jours, une recette par case, « ✨ Remplir les cases vides », nombre de personnes, dupliquer au lendemain, « ✓ Noter » au journal, « 🛒 Envoyer la semaine aux courses », « 📅 Planifier » depuis une fiche ; **Vide-frigo** (onglet Frigo) : je coche ce que j'ai, le site trie les recettes « faisables tout de suite » et « à 1 ou 2 ingrédients près », et envoie les manquants aux courses |
+| V17 | `index16.html` | D'après le prototype « Labo créatif » : **boussole des envies** (palet à glisser sur deux axes, frais ↔ gourmand et énergie ↔ cocooning, roulette, recettes classées par affinité) ; **mode Cuisine vocal** redessiné (ingrédients de l'étape, vitesse de la voix, boutons pour tester les commandes sans micro) ; **page Scanner** depuis l'ajout rapide (Nutri-Score, portion naturelle ou grammes) |
 
 ## Technologies
 

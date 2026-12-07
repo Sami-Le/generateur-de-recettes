@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-Ce guide explique comment utiliser la version actuelle du site (V16, `index15.html`). La V16 ajoute deux onglets, **Semaine** et **Frigo** (sections 7 ter et 7 quater). La V15 avait les mêmes fonctions que la V14 avec la mise en page des maquettes : sur ordinateur, le tiroir d'ajout rapide reste ouvert à droite du journal (✕ pour le fermer, « + Ouvrir l'ajout rapide » pour le rouvrir) ; dans Recettes, les filtres sont sur une rangée (« Toutes » les enlève), le type est dans une liste, et chaque carte a **+ Ajouter** (une portion au journal) et 🛒 (aux courses).
+Ce guide explique comment utiliser la version actuelle du site (V17, `index16.html`). La V17 redessine trois fonctions d'après le prototype « Labo créatif » : la **boussole des envies** (section 5), le **mode Cuisine vocal** (section 6) et la **page Scanner** (section 2). La V16 avait ajouté les onglets **Semaine** et **Frigo** (sections 7 ter et 7 quater). La V15 avait les mêmes fonctions que la V14 avec la mise en page des maquettes : sur ordinateur, le tiroir d'ajout rapide reste ouvert à droite du journal (✕ pour le fermer, « + Ouvrir l'ajout rapide » pour le rouvrir) ; dans Recettes, les filtres sont sur une rangée (« Toutes » les enlève), le type est dans une liste, et chaque carte a **+ Ajouter** (une portion au journal) et 🛒 (aux courses).
 
 Retour à l'[accueil de la documentation](accueil.md).
 
@@ -70,7 +70,7 @@ Onglet **Journal** :
 
 Le résumé du jour affiche les calories consommées par rapport à l'objectif, ce qui reste (ou le dépassement), une barre de progression, les macros en grammes et en pourcentage, et l'eau bue (boutons −250 / +250 ml). Chaque aliment du journal garde son icône, sa quantité et sa source (Ciqual ou la marque). La croix supprime un aliment.
 
-**Scanner un code-barres (V10)** : dans le panneau d'ajout, clique sur **Scanner** et autorise la caméra. Place le code-barres de l'emballage dans le cadre blanc : dès qu'il est lu, le produit s'affiche et il ne reste qu'à indiquer la quantité. **Arrêter la caméra** ferme le scan. Sur téléphone, c'est la caméra arrière qui est utilisée. Si la caméra est refusée ou absente, tape les chiffres sous le code-barres dans le champ prévu.
+**Scanner un code-barres (page Scanner, V17)** : dans le panneau d'ajout, touche **📷 Scanner ou taper un code-barres**. La page Scanner s'ouvre : **Activer ma caméra** (puis autorise-la) et place le code-barres dans le cadre, ou tape les chiffres sous le code-barres et **Rechercher**. La fiche du produit s'affiche avec son **Nutri-Score** quand Open Food Facts le connaît. Choisis **Portion naturelle** (la portion indiquée sur l'emballage, − / + par demi-portion) ou **Grammes précis**, vérifie l'impact sur ta journée, choisis le repas et touche **+ Ajouter**. Échap ou × ferme la page ; la caméra s'arrête aussi quand tu changes d'application.
 
 ```mermaid
 sequenceDiagram
@@ -148,43 +148,51 @@ L'onglet **Recettes** réunit les 30 recettes françaises du site, avec leurs ca
 - Les boutons **Voir plus sur YouTube**, **Voir plus sur TikTok** et **Voir plus sur Marmiton** ouvrent la recherche « recette + ingrédient » sur ces sites, dans un nouvel onglet. Ils marchent aussi pour un ingrédient absent de la liste (ex. « lasagnes »).
 - Certaines vidéos affichent des calories, protéines et sucres marqués **estimation automatique** : les ingrédients ont été lus dans la description de la vidéo par un outil d'IA (Gemini), puis les valeurs calculées avec la table Ciqual. Ouvre « Ingrédients lus dans la description » pour vérifier. Ces chiffres peuvent être faux : vérifie avant de les reporter dans ton journal.
 
-## 5. Choisir une recette avec la carte des envies (V11)
+## 5. Choisir une recette avec la boussole des envies (V17)
 
-Sous la liste, la **carte des envies** place chaque recette sur deux axes : **sucré** à gauche, **salé** à droite ; **léger** en bas, **copieux** en haut. La couleur indique le type (collation sucrée, collation salée, repas) et la taille du point la quantité de protéines.
+Onglet **Recettes**, bouton **Boussole des envies** (à côté de « Liste »). Elle remplace la carte des envies de la V11.
 
-- **Touche la carte** à l'endroit qui correspond à ton envie : un repère s'affiche et les 3 recettes les plus proches sont proposées en dessous.
-- **Ou choisis une envie** : « Envie de douceur », « Besoin de réconfort », « Grosse faim », « Envie de léger ».
-- **« Selon ce qu'il me reste aujourd'hui »** lit ton journal du jour et ton objectif : le site ne propose que des recettes qui rentrent dans les calories restantes (ou les plus légères si l'objectif est déjà atteint).
-- Toucher un point montre la recette et ses voisines ; le bouton **Cuisiner** lance le mode guidé à la voix.
-- Les filtres cochés s'appliquent aussi à la carte : les recettes exclues sont estompées et ne sont pas proposées.
+- La boussole a deux axes : **frais** à gauche, **gourmand** à droite ; **énergie & boost** en haut, **doux & cocooning** en bas. Chaque point est une recette.
+- **Glisse le palet** (ou touche un endroit de la boussole) : les recettes à droite se classent par **affinité** (proximité avec le palet). Les 3 premières sont reliées au palet et colorées en terracotta.
+- **Les 4 zones** (Vitalité fraîche, Boost gourmand, Pause légère, Soirée cocooning) placent le palet en un geste ; toucher un point le place sur la recette.
+- **🎲 Lancer la roulette** fait sauter le palet puis l'arrête sur une recette au hasard.
+- Au clavier : sélectionne le palet (Tab) et déplace-le avec les flèches.
+- Les filtres du haut (rapide, protéines, végé, sucres, budget) et la recherche s'appliquent : les recettes exclues sont estompées.
+- Sur chaque carte : **🎙️** lance le mode Cuisine vocal, **+ Ajouter** note une portion au journal.
+
+Comment les recettes sont placées : à partir de leurs valeurs, comparées à celles des autres recettes. Frais → gourmand : calories d'une portion et part des lipides. Énergie → cocooning : plus de protéines et une préparation rapide tirent vers l'énergie ; plus de sucres ou une préparation longue vers le cocooning. C'est un repère pour choisir, pas une mesure exacte.
 
 ```mermaid
 flowchart LR
-    E["Envie choisie<br/>ou point touché"] --> P["Position sur la carte<br/>sucré/salé, léger/copieux"]
-    J["Journal du jour<br/>+ objectif"] -->|"« ce qu'il me reste »"| P
-    P --> T["3 recettes les plus proches"]
-    T --> C["Cuisiner<br/>mode guidé à la voix"]
+    P["Palet glissé, zone,<br/>point ou roulette"] --> D["Distance à chaque recette"]
+    F["Filtres et recherche"] --> D
+    D --> A["Recettes classées<br/>par affinité (top 3 reliés)"]
+    A --> C["🎙️ Mode Cuisine vocal"]
+    A --> J["+ Ajouter au journal"]
 ```
 
 ## 6. Cuisiner une recette pas à pas, à la voix
 
-Onglet **Recettes** : clique sur **Cuisiner** sous une recette. La recette s'affiche en grand, une étape à la fois, et le site la lit à voix haute : les ingrédients d'abord, puis chaque étape.
+Ouvre une fiche recette et touche **Lancer le Mode Cuisine** (ou **🎙️** sur une carte de la boussole). La recette s'affiche une étape à la fois, et le site la lit à voix haute : les ingrédients d'abord, puis chaque étape.
+
+Depuis la V17 : les **points** en haut à droite permettent d'aller directement à une étape ; l'encart **Pour cette étape** montre les ingrédients cités dans l'étape, avec leur quantité ; le **minuteur** se règle tout seul quand l'étape donne une durée ; **🔊 Lire l'étape** relit l'étape ; la **vitesse de la voix** se règle (0,9×, 1×, 1,15×) et la case **Lecture auto** choisit si chaque étape est lue automatiquement ; les boutons **Tester sans micro** envoient les mêmes commandes que la voix (utile pour une démonstration ou un navigateur sans micro).
 
 Depuis la V9, la voix est la même sur tous les appareils (voix Piper enregistrée dans des fichiers audio) ; la voix utilisée est indiquée en bas de l'écran. Si un texte n'a pas de fichier audio, le site utilise la voix du navigateur.
 
-- **Sans les mains** : clique une fois sur **Activer les commandes vocales** et autorise le micro. Dis ensuite :
+- **Sans les mains** : clique une fois sur **Activer le micro** et autorise-le. Dis ensuite :
 
 | Tu dis | Effet |
 |---|---|
 | « suivant », « après », « continue » | Étape suivante |
 | « précédent », « retour », « reviens » | Étape précédente |
 | « répète », « encore » | Relit l'étape |
-| « stop », « arrête », « pause » | Coupe la lecture |
-| « ingrédients » | Revient à la liste des ingrédients |
+| « stop », « arrête », « pause » | Coupe la lecture et met le minuteur en pause |
+| « ingrédients » | Lit les ingrédients de l'étape (sinon revient à la liste) |
+| « minuteur », « chrono » | Démarre ou met en pause le minuteur |
 | « ferme », « quitte » | Quitte le mode cuisine |
 
 - Pendant que le site parle, seul « stop » est écouté (le micro entend aussi la voix du site). Attends la fin de la lecture pour dire « suivant ».
-- **Avec les mains** : boutons Précédent / Répéter / Suivant, ou flèches ← → du clavier ; Échap pour quitter. La case **Lire les étapes à voix haute** coupe la voix.
+- **Avec les mains** : boutons Précédent / Étape suivante, ou flèches ← → du clavier ; Échap pour quitter. Décocher **Lecture auto** coupe la lecture automatique.
 - À la dernière étape, le bouton **Ajouter 1 portion au journal** l'enregistre dans le repas choisi, avec ses calories et ses macros.
 - L'écran reste allumé pendant la recette quand le navigateur le permet.
 
@@ -197,7 +205,7 @@ stateDiagram-v2
     Etape2 --> Etape2: « répète »
     Etape2 --> Fin: « suivant » (dernière étape)
     Fin --> [*]: Ajouter au journal / « ferme »
-    Etape1 --> Ingredients: « ingrédients »
+    Etape1 --> Etape1: « ingrédients » (ceux de l'étape)
 ```
 
 > Les commandes vocales marchent dans Chrome, Edge et Safari, pas dans Firefox (la lecture à voix haute et les boutons, si). Le micro ne fonctionne que sur le site en ligne (https) ou en local (`localhost`).

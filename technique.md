@@ -9,7 +9,7 @@ Le site est **statique** : des fichiers HTML (avec leur CSS et leur JavaScript i
 ```mermaid
 flowchart LR
     subgraph GH["GitHub Pages (fichiers statiques)"]
-        H["index0.html à index15.html"]
+        H["index0.html à index16.html"]
         R["recettes.json"]
         A["aliments.json<br/>table Ciqual"]
         V["audio/<br/>voix des recettes (MP3)"]
@@ -62,6 +62,7 @@ Hors du site, deux scripts Python locaux préparent des données, sans jamais ê
 | `index13.html` | V14 : nouveau style (feuille de style maison, sans Tailwind), bandeau Ma journée, mode Zen, tiroir d'ajout rapide, catalogue unique (recettes.json + recettes_videos.json), fiche recette, mode Cuisine avec extraits et minuteur, liste de courses |
 | `index14.html` | V15 : V14 + bloc CSS « V15 » reprenant les mesures des maquettes (Tailwind compilé localement pour les afficher), tiroir intégré à la grille du journal au-delà de 1024 px (`majTiroirOuvert()`), filtre « Toutes » et sélecteur `#typeRecette`, bouton `data-ajout-journal` sur les cartes |
 | `index15.html` | V16 : V15 + onglets Semaine (`renderSemaine()`, clé `semainier`) et Frigo (`renderFrigo()`, liste `FRIGO`, clé `frigo`), fenêtres « Choisir une recette » et « Planifier » |
+| `index16.html` | V17 : V16 + boussole des envies (`placerBoussole()`, `rendreBoussole()`, remplace la carte des envies), mode Cuisine vocal redessiné (`ingredientsEtape()`, vitesse, commandes simulées), page Scanner (`ouvrirScanner()`, `chercherCode()`, `rendreProduit()`) |
 | `videos.json` | V13 : ingrédient → 10 vidéos YouTube (identifiant, titre, chaîne, miniature, date), régénéré chaque jour |
 | `estimations.json` | V13 : identifiant de vidéo → estimation nutritionnelle (statut, ingrédients lus, valeurs par portion ou pour 100 g) ; sert aussi de cache |
 | `recettes_videos.json` | Préparation V14 : recettes tirées des vidéos par Gemini (ingrédients, étapes avec début et fin en secondes, temps, portions, type, valeurs par portion Ciqual, statut `ok` / `incomplet` / `pas_une_recette` / `erreur_video`) ; sert aussi de cache |
@@ -195,6 +196,7 @@ Exemple de `journalData` :
 | `listeCourses` | V14 | `{recettes: {id: {nom, portions}}, libres: [{id, nom, qte, rayon}], coches: {cle: true}, placards: [id], retires: {cle: true}}` ; les articles sont recalculés à partir des recettes à chaque affichage ; V16 : `semaine: {id: portions}` et `semaineTitre` (recettes envoyées par le semainier, remplacées à chaque envoi) |
 | `semainier` | V16 | `{"AAAA-MM-JJ": {lunch: {id, portions, note?}, dinner: {...}}}` ; `note: true` quand le repas a été noté au journal |
 | `frigo` | V16 | Clés des ingrédients cochés dans le vide-frigo, ex. `["oeufs", "pates", "tomate"]` |
+| `vitesseVoix` | V17 | Vitesse de la voix du mode Cuisine : `0.9`, `1` ou `1.15` |
 
 Depuis la V14, une entrée du journal ajoutée en portions (recette, ou aliment « récent » noté en portion) a `grams: 0` et `portions: n`.
 
@@ -425,6 +427,38 @@ flowchart TD
 - **Reconnaissance des ingrédients** : `cleFrigo(nom)` met le nom sans accents et cherche des mots-clés **en début de mot** (« bœuf » ne contient pas « œuf », « corail » ne contient pas « ail »). Les expressions précises passent d'abord (« pomme de terre » avant « pomme », « fromage blanc » avant « fromage », « beurre de cacahuète » = fruits secs). Résultat : `"placard"` (sel, poivre, eau, huile, épices, condiments, farine, sucre, bouillon… ou un placard coché dans Courses), une clé de `FRIGO`, ou rien. Sur les 394 ingrédients des recettes, seuls « vin blanc » et « marron cuit » ne sont pas reconnus : ils comptent comme manquants.
 - **Classement** : une recette doit utiliser au moins un ingrédient coché ; « prête » s'il ne manque rien, « presque » s'il manque 1 ou 2 ingrédients (12 au plus, triées par nombre de manquants puis d'ingrédients utilisés).
 - **Clics dans les cartes** : les boutons 📅 et 🛒 sont dans des cartes cliquables (`data-fiche`) ; leur écouteur est posé sur `window` en phase de capture pour passer avant l'ouverture de la fiche.
+
+### V17 : boussole des envies, mode Cuisine vocal, page Scanner
+
+Les trois fonctions viennent du prototype « Labo créatif » (maquette HTML). Le prototype contenait 8 recettes inventées avec des coordonnées fixées à la main, 4 produits avec de faux codes-barres et une « reconnaissance frigo » simulée (cadres de détection dessinés à l'avance) : rien de cela n'est repris. Le site utilise ses propres recettes, Open Food Facts pour les produits, et l'onglet Frigo (V16) pour « que cuisiner avec ce que j'ai ».
+
+```mermaid
+flowchart TD
+    CAT["CATALOGUE<br/>valeurs par portion, temps"] --> PB["placerBoussole()<br/>rangs : kcal, part des lipides, sucres,<br/>temps, part des protéines"]
+    PB --> POS["Position x, y de chaque recette<br/>(écartées pour rester touchables)"]
+    PAL["Palet : glisser (pointer events),<br/>zones, flèches, roulette"] --> RB["rendreBoussole()<br/>distance → affinité %"]
+    POS --> RB
+    FIL["correspond() : filtres, type, recherche"] --> RB
+    RB --> CARTES["carteFiche(r, {affinite, cuisiner})"]
+    CARTES -->|"🎙️"| G["ouvrirGuide()"]
+    G --> IE["ingredientsEtape(étape)<br/>mots du nom présents dans le texte"]
+    G --> V["dire(texte, forcer)<br/>MP3 Piper × vitesse ou voix du navigateur"]
+    SIM["Boutons « Tester sans micro »"] --> CMD["commande(texte, simulé)"]
+    MIC["Micro (SpeechRecognition)"] --> CMD
+    TIR["Ajout rapide<br/>📷 Scanner"] --> SC["ouvrirScanner()"]
+    SC --> CAM["demarrerScan()<br/>BarcodeDetector ou ZXing"]
+    SC --> EAN["Code tapé"]
+    CAM --> CC["chercherCode()<br/>Open Food Facts v2"]
+    EAN --> CC
+    CC --> RP["rendreProduit()<br/>Nutri-Score, portion ou grammes, repas"]
+    RP --> J[("journalData")]
+```
+
+- **Axes de la boussole** : chaque valeur est remplacée par son rang dans le catalogue (0 à 1). x (frais → gourmand) = 0,55 × rang des calories + 0,45 × rang de la part des lipides ; y (énergie → cocooning) = 0,4 × rang de la part des sucres + 0,3 × rang du temps + 0,3 × (1 − rang de la part des protéines). Les deux scores sont ensuite reclassés pour étaler les recettes sur toute la boussole. Affinité = 1 − distance / 2,4, en %.
+- **Ingrédients de l'étape** : un ingrédient est affiché si un mot important de son nom (au singulier, hors mots comme « frais », « blanc », « filet ») apparaît dans le texte de l'étape. Sur les 393 étapes du catalogue, 325 ont au moins un ingrédient reconnu ; les autres n'affichent pas l'encart.
+- **Voix** : les textes lus restent exactement ceux de `scripts/generer_audio.py`, donc les fichiers MP3 Piper sont toujours utilisés ; la vitesse change `playbackRate` du fichier audio (ou `rate` de la voix du navigateur).
+- **Commandes simulées** : `commande(texte, true)` passe même pendant que la voix parle (le micro, lui, n'écoute que « stop » à ce moment-là pour ne pas s'entendre lui-même).
+- **Scanner** : `CHAMPS_SCAN` ajoute à la requête `serving_quantity`, `serving_size`, `nutriscore_grade` et `image_front_small_url`. Sans portion indiquée par Open Food Facts, seul le mode « Grammes précis » est proposé. Le Nutri-Score n'est affiché que s'il est connu.
 
 ### Carte des envies (V11)
 
