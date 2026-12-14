@@ -454,7 +454,7 @@ flowchart TD
     RP --> J[("journalData")]
 ```
 
-- **Axes de la boussole** : chaque valeur est remplacée par son rang dans le catalogue (0 à 1). x (frais → gourmand) = 0,55 × rang des calories + 0,45 × rang de la part des lipides ; y (énergie → cocooning) = 0,4 × rang de la part des sucres + 0,3 × rang du temps + 0,3 × (1 − rang de la part des protéines). Les deux scores sont ensuite reclassés pour étaler les recettes sur toute la boussole. Affinité = 1 − distance / 2,4, en %.
+- **Axes de la boussole** : les mêmes critères que la carte des envies (V11). x (sucré → salé) : les collations sucrées à gauche, les collations salées et les repas à droite ; dans chaque groupe, plus la part des glucides est grande, plus la recette se rapproche du centre. y (copieux en haut → léger en bas) : rang des calories d'une portion dans le catalogue (le rang étale les points au lieu de les tasser autour d'une recette très calorique). Les points trop proches sont ensuite écartés. Affinité = 1 − distance / 2,4, en %.
 - **Ingrédients de l'étape** : un ingrédient est affiché si un mot important de son nom (au singulier, hors mots comme « frais », « blanc », « filet ») apparaît dans le texte de l'étape. Sur les 393 étapes du catalogue, 325 ont au moins un ingrédient reconnu ; les autres n'affichent pas l'encart.
 - **Voix** : les textes lus restent exactement ceux de `scripts/generer_audio.py`, donc les fichiers MP3 Piper sont toujours utilisés ; la vitesse change `playbackRate` du fichier audio (ou `rate` de la voix du navigateur).
 - **Commandes simulées** : `commande(texte, true)` passe même pendant que la voix parle (le micro, lui, n'écoute que « stop » à ce moment-là pour ne pas s'entendre lui-même).

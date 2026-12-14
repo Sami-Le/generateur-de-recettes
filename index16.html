@@ -580,14 +580,14 @@ h1{font-size:1.5rem;font-weight:600}
 .badge.menthe{background:var(--menthe-doux);color:var(--menthe-texte)}
 .boussole{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;user-select:none;touch-action:none}
 .boussole-fond{position:absolute;inset:1rem;border-radius:50%;border:1px solid var(--bord);box-shadow:inset 0 2px 6px rgba(0,0,0,.05);
-  background:radial-gradient(circle at 25% 25%,rgba(95,168,133,.22),transparent 55%),radial-gradient(circle at 75% 25%,rgba(246,200,76,.26),transparent 55%),radial-gradient(circle at 25% 75%,rgba(91,184,245,.16),transparent 55%),radial-gradient(circle at 75% 75%,rgba(196,85,45,.2),transparent 55%),var(--creme)}
+  background:radial-gradient(circle at 25% 25%,rgba(196,85,45,.2),transparent 55%),radial-gradient(circle at 75% 25%,rgba(246,200,76,.26),transparent 55%),radial-gradient(circle at 25% 75%,rgba(91,184,245,.16),transparent 55%),radial-gradient(circle at 75% 75%,rgba(95,168,133,.22),transparent 55%),var(--creme)}
 .boussole svg{position:absolute;inset:0;width:100%;height:100%}
 .b-point{cursor:pointer}
 .b-point.hors{opacity:.2}
 .b-axe{position:absolute;font-size:.625rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;white-space:nowrap;letter-spacing:.04em}
-.b-axe.haut{top:0;left:50%;transform:translateX(-50%);text-transform:uppercase;background:var(--beurre-doux);color:var(--beurre-texte);border:1px solid rgba(246,200,76,.4)}
-.b-axe.bas{bottom:0;left:50%;transform:translateX(-50%);text-transform:uppercase;background:var(--terracotta-doux);color:var(--terracotta);border:1px solid rgba(196,85,45,.25)}
-.b-axe.gauche{left:0;top:50%;transform:translate(-4px,-50%);background:var(--basilic-doux,#E8F3ED);color:var(--basilic);border:1px solid rgba(45,106,79,.2)}
+.b-axe.haut{top:0;left:50%;transform:translateX(-50%);background:var(--beurre-doux);color:var(--beurre-texte);border:1px solid rgba(246,200,76,.4)}
+.b-axe.bas{bottom:0;left:50%;transform:translateX(-50%);background:var(--menthe-doux);color:var(--menthe-texte);border:1px solid rgba(100,196,132,.35)}
+.b-axe.gauche{left:0;top:50%;transform:translate(-4px,-50%);background:#FBEFF2;color:#9A4556;border:1px solid rgba(184,93,110,.25)}
 .b-axe.droite{right:0;top:50%;transform:translate(4px,-50%);background:var(--terracotta-doux);color:var(--terracotta);border:1px solid rgba(196,85,45,.2)}
 .b-zone{position:absolute;font:600 .625rem var(--sans);padding:.15rem .5rem;border-radius:999px;border:0;background:rgba(255,255,255,.75);color:var(--encre-2);cursor:pointer}
 .b-zone:hover{background:#fff;color:var(--encre)}
@@ -870,20 +870,20 @@ body:not(.zen) .zen-seul{display:none !important}
             <line x1="150" y1="24" x2="150" y2="276" stroke="#D8D0C3" stroke-width="1.2"/>
             <g id="bLiens"></g><g id="bPoints"></g>
           </svg>
-          <span class="b-axe haut">⚡ Énergie &amp; boost</span>
-          <span class="b-axe bas">🛋️ Doux &amp; cocooning</span>
-          <span class="b-axe gauche">Frais</span>
-          <span class="b-axe droite">Gourmand</span>
-          <button type="button" class="b-zone" data-zone="-0.52,-0.52" style="top:22%;left:19%">Vitalité fraîche</button>
-          <button type="button" class="b-zone" data-zone="0.52,-0.52" style="top:22%;right:17%">Boost gourmand</button>
-          <button type="button" class="b-zone" data-zone="-0.52,0.52" style="bottom:22%;left:20%">Pause légère</button>
-          <button type="button" class="b-zone" data-zone="0.52,0.52" style="bottom:22%;right:16%">Soirée cocooning</button>
+          <span class="b-axe haut">Copieux</span>
+          <span class="b-axe bas">Léger</span>
+          <span class="b-axe gauche">Sucré</span>
+          <span class="b-axe droite">Salé</span>
+          <button type="button" class="b-zone" data-zone="-0.52,-0.52" style="top:22%;left:15%">Besoin de réconfort</button>
+          <button type="button" class="b-zone" data-zone="0.52,-0.52" style="top:22%;right:17%">Grosse faim</button>
+          <button type="button" class="b-zone" data-zone="-0.52,0.52" style="bottom:22%;left:15%">Envie de douceur</button>
+          <button type="button" class="b-zone" data-zone="0.52,0.52" style="bottom:22%;right:17%">Envie de léger</button>
           <div id="palet" class="palet" tabindex="0" role="button" aria-describedby="paletAide"><i></i></div>
           <span id="paletAide" class="sr">Palet de la boussole : déplace-le avec les flèches du clavier.</span>
         </div>
         <button type="button" id="roulette" class="btn terracotta plein grand">🎲 Lancer la roulette</button>
         <details class="petit boussole-aide"><summary>Comment les recettes sont placées ?</summary>
-          <p>Les positions sont calculées à partir des valeurs de chaque recette, comparées aux autres recettes du catalogue. <b>Frais → gourmand</b> : calories d'une portion et part des lipides. <b>Énergie → cocooning</b> : plus de protéines et une préparation rapide tirent vers l'énergie ; plus de sucres ou une préparation longue tirent vers le cocooning. C'est un repère pour choisir, pas une mesure exacte.</p></details>
+          <p>Comme sur la carte des envies de la V11 : à gauche le <b>sucré</b>, à droite le <b>salé</b> (selon le type de recette et la part des glucides) ; en haut le <b>copieux</b>, en bas le <b>léger</b> (selon les calories d'une portion). C'est un repère pour choisir, pas une mesure exacte.</p></details>
       </div>
       <div class="pile">
         <div class="boussole-tete"><div><h2>Recettes par affinité</h2><p class="petit">Classées selon la position du palet ; les 3 premières sont reliées sur la boussole. Les filtres du haut s'appliquent aussi.</p></div>
@@ -2072,28 +2072,31 @@ document.addEventListener("click", ev => {
 
 /* =====================================================================
    Boussole des envies (V17) : remplace la carte des envies de la V11
-   x : -1 frais → +1 gourmand ; y : -1 énergie (haut) → +1 cocooning (bas)
-   Les positions viennent des valeurs des recettes (rangs dans le catalogue).
+   Mêmes axes que la carte des envies (V11) :
+   x : -1 sucré → +1 salé ; y : -1 copieux (haut) → +1 léger (bas)
    ===================================================================== */
 let bPos = new Map(), paletX = -0.35, paletY = -0.35, roulant = false;
 const ZONES = [
-  {test: (x, y) => x < 0 && y < 0,  nom: "Vitalité fraîche", ico: "🌿", texte: "Envie de fraîcheur énergisante", coul: "menthe"},
-  {test: (x, y) => x >= 0 && y < 0, nom: "Boost gourmand",   ico: "⚡", texte: "Envie d'un plat réveillant et généreux", coul: "beurre"},
-  {test: (x, y) => x < 0 && y >= 0, nom: "Pause légère",     ico: "☁️", texte: "Envie de douceur légère", coul: "ciel"},
-  {test: () => true,                nom: "Soirée cocooning", ico: "🛋️", texte: "Envie de réconfort", coul: "terre"}
+  {test: (x, y) => x < 0 && y < 0,  nom: "Besoin de réconfort", ico: "🍫", texte: "Sucré, plus copieux", coul: "terre"},
+  {test: (x, y) => x >= 0 && y < 0, nom: "Grosse faim",         ico: "🍝", texte: "Salé et copieux", coul: "beurre"},
+  {test: (x, y) => x < 0 && y >= 0, nom: "Envie de douceur",    ico: "🍓", texte: "Sucré, plutôt léger", coul: "ciel"},
+  {test: () => true,                nom: "Envie de léger",      ico: "🥗", texte: "Salé et peu calorique", coul: "menthe"}
 ];
 const zoneDe = (x, y) => ZONES.find(z => z.test(x, y));
 function placerBoussole(){
   if(!CATALOGUE.length) return;
-  // Rang de chaque valeur dans le catalogue (0 = la plus basse, 1 = la plus haute)
-  const rang = f => { const v = CATALOGUE.map(f), tri = [...v].sort((a, b) => a - b); return v.map(x => tri.length > 1 ? tri.indexOf(x) / (tri.length - 1) : .5); };
-  const cal = n => (n.p * 4 + n.c * 4 + n.f * 9) || 1;
-  const rK = rang(r => r.n.kcal), rL = rang(r => r.n.f * 9 / cal(r.n)), rS = rang(r => (r.n.s || 0) * 4 / cal(r.n)),
-        rT = rang(r => r.temps || 20), rP = rang(r => r.n.p * 4 / cal(r.n));
-  // Scores bruts, puis nouveau classement pour étaler les recettes sur toute la boussole
-  const gx = CATALOGUE.map((r, i) => .55 * rK[i] + .45 * rL[i]), gy = CATALOGUE.map((r, i) => .4 * rS[i] + .3 * rT[i] + .3 * (1 - rP[i]));
-  const rx = rang((r, i) => gx[CATALOGUE.indexOf(r)]), ry = rang((r, i) => gy[CATALOGUE.indexOf(r)]);
-  const pts = CATALOGUE.map((r, i) => ({r, x: (rx[i] - .5) * 1.6, y: (ry[i] - .5) * 1.6}));
+  // Mêmes critères que la carte des envies (V11) : sucré/salé selon le type de recette et la part des glucides,
+  // léger/copieux selon les calories d'une portion. On utilise le rang dans le catalogue pour étaler les points.
+  const rang = v => { const tri = [...v].sort((a, b) => a - b); return v.map(x => tri.length > 1 ? tri.indexOf(x) / (tri.length - 1) : .5); };
+  const rK = rang(CATALOGUE.map(r => r.n.kcal));
+  const partG = r => { const n = r.n, cal = (n.p * 4 + n.c * 4 + n.f * 9) || 1; return n.c * 4 / cal; };
+  // Collations sucrées à gauche, repas et collations salées à droite ; dans chaque groupe, plus de glucides = plus au centre
+  const BASE = {collation_sucree: [-.58, .5], collation_salee: [.3, .3], repas: [.52, .76]};
+  const pts = CATALOGUE.map((r, i) => {
+    const groupe = CATALOGUE.filter(x => x.type === r.type), rg = rang(groupe.map(partG))[groupe.indexOf(r)];
+    const [centre, largeur] = BASE[r.type] || BASE.repas;
+    return {r, x: centre + (.5 - rg) * largeur, y: (.5 - rK[i]) * 1.6};   // y négatif = copieux (en haut)
+  });
   // Écarte les points trop proches pour qu'on puisse les toucher
   const ECART = .1, borne = v => Math.max(-.9, Math.min(.9, v));
   for(let tour = 0; tour < 80; tour++){

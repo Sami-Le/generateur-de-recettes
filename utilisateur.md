@@ -152,15 +152,15 @@ L'onglet **Recettes** réunit les 30 recettes françaises du site, avec leurs ca
 
 Onglet **Recettes**, bouton **Boussole des envies** (à côté de « Liste »). Elle remplace la carte des envies de la V11.
 
-- La boussole a deux axes : **frais** à gauche, **gourmand** à droite ; **énergie & boost** en haut, **doux & cocooning** en bas. Chaque point est une recette.
+- La boussole reprend les axes de la carte des envies : **sucré** à gauche, **salé** à droite ; **copieux** en haut, **léger** en bas. Chaque point est une recette.
 - **Glisse le palet** (ou touche un endroit de la boussole) : les recettes à droite se classent par **affinité** (proximité avec le palet). Les 3 premières sont reliées au palet et colorées en terracotta.
-- **Les 4 zones** (Vitalité fraîche, Boost gourmand, Pause légère, Soirée cocooning) placent le palet en un geste ; toucher un point le place sur la recette.
+- **Les 4 envies** (Besoin de réconfort, Grosse faim, Envie de douceur, Envie de léger) placent le palet en un geste ; toucher un point le place sur la recette.
 - **🎲 Lancer la roulette** fait sauter le palet puis l'arrête sur une recette au hasard.
 - Au clavier : sélectionne le palet (Tab) et déplace-le avec les flèches.
 - Les filtres du haut (rapide, protéines, végé, sucres, budget) et la recherche s'appliquent : les recettes exclues sont estompées.
 - Sur chaque carte : **🎙️** lance le mode Cuisine vocal, **+ Ajouter** note une portion au journal.
 
-Comment les recettes sont placées : à partir de leurs valeurs, comparées à celles des autres recettes. Frais → gourmand : calories d'une portion et part des lipides. Énergie → cocooning : plus de protéines et une préparation rapide tirent vers l'énergie ; plus de sucres ou une préparation longue vers le cocooning. C'est un repère pour choisir, pas une mesure exacte.
+Comment les recettes sont placées : comme sur la carte des envies, à gauche les collations sucrées, à droite les repas et collations salées (plus de glucides = plus près du centre) ; en haut les recettes les plus caloriques par portion, en bas les plus légères. C'est un repère pour choisir, pas une mesure exacte.
 
 ```mermaid
 flowchart LR
